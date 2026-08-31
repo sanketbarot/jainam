@@ -236,7 +236,38 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 8. Optimized Intersection Observer for Scroll Reveals
+  // 8. Animated Number Counters on Scroll
+  const statNumbers = document.querySelectorAll('.stat-number');
+  let animatedStats = false;
+
+  function animateCounters() {
+    if (animatedStats) return;
+    animatedStats = true;
+
+    statNumbers.forEach(stat => {
+      const text = stat.textContent.trim();
+      const numMatch = text.match(/\d+/);
+      if (numMatch) {
+        const targetNum = parseInt(numMatch[0], 10);
+        const suffix = text.replace(numMatch[0], '');
+        let current = 0;
+        const duration = 1800; // ms
+        const increment = targetNum / (duration / 25);
+
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= targetNum) {
+            stat.textContent = targetNum + suffix;
+            clearInterval(timer);
+          } else {
+            stat.textContent = Math.floor(current) + suffix;
+          }
+        }, 25);
+      }
+    });
+  }
+
+  // 9. Optimized Intersection Observer for Scroll Reveals & Counters
   const observeElements = document.querySelectorAll(
     '.fade-in-up, .speciality-card, .service-card, .why-card, .testimonial-card, .stat-item, .package-card, .faq-item'
   );
@@ -244,13 +275,21 @@ document.addEventListener('DOMContentLoaded', () => {
   if ('IntersectionObserver' in window) {
     const appearOptions = {
       threshold: 0.08,
-      rootMargin: "0px 0px -30px 0px"
+      rootMargin: "0px 0px -40px 0px"
     };
 
+    let revealDelay = 0;
     const appearOnScroll = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
+      entries.forEach((entry, idx) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, idx * 60);
+
+          if (entry.target.classList.contains('stat-item')) {
+            animateCounters();
+          }
+
           observer.unobserve(entry.target);
         }
       });
@@ -261,5 +300,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   } else {
     observeElements.forEach(el => el.classList.add('visible'));
+    animateCounters();
   }
 });
