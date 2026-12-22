@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Page Not Found | Jay Ambe Decorators</title>
+  <meta name="description" content="Page not found — Return to Jay Ambe Decorators for luxury wedding, mandap, and event decoration in Ahmedabad.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo/logo.svg">
+
+  <!-- Google Fonts: Playfair Display, Cinzel, Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme-luxury.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    .error-page-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .error-card {
+      position: relative;
+      z-index: 2;
+      max-width: 620px;
+      width: 100%;
+      background: var(--color-card);
+      border: var(--neu-border);
+      border-radius: 36px;
+      padding: 52px 36px;
+      text-align: center;
+      box-shadow: var(--neu-shadow);
+      animation: heroStaggerIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .error-logo-badge {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 20px;
+      padding: 6px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 10px 24px rgba(75, 91, 62, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .error-logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .error-code {
+      font-family: var(--font-heading);
+      font-size: clamp(4.5rem, 12vw, 7rem);
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #4B5B3E 0%, #718161 50%, #B58C45 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -2px;
+    }
+
+    .error-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      color: var(--color-text-main);
+      margin-bottom: 12px;
+    }
+
+    .error-desc {
+      color: var(--color-text-muted);
+      font-size: 0.98rem;
+      max-width: 460px;
+      margin: 0 auto 28px;
+      line-height: 1.65;
+    }
+
+    .error-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    @media screen and (max-width: 480px) {
+      .error-card {
+        padding: 36px 22px;
+        border-radius: 28px;
+      }
+      .error-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="error-page-section">
+    <!-- Architectural Corner Brackets -->
+    <span class="preloader-corner c-tl" aria-hidden="true"></span>
+    <span class="preloader-corner c-tr" aria-hidden="true"></span>
+    <span class="preloader-corner c-bl" aria-hidden="true"></span>
+    <span class="preloader-corner c-br" aria-hidden="true"></span>
+
+    <div class="error-card">
+      <div class="error-logo-badge">
+        <img src="assets/images/logo/logo.svg" alt="Jay Ambe Decorators Logo">
+      </div>
+
+      <div class="section-badge" style="margin-bottom: 16px;">
+        <i class="fa-solid fa-compass"></i> Oops! Wrong Turn
+      </div>
+
+      <div class="error-code">404</div>
+      <h1 class="error-heading">Page Not Found</h1>
+      <p class="error-desc">
+        The page you are looking for might have been moved or doesn't exist. Let's take you back to explore our luxury wedding &amp; event decorations.
+      </p>
+
+      <div class="error-actions">
+        <a href="index.html" class="btn btn-primary">
+          <span>Back to Home</span>
+          <span class="btn-icon-circle"><i class="fa-solid fa-house"></i></span>
+        </a>
+        <a href="index.html#gallery" class="btn btn-secondary">
+          <i class="fa-solid fa-images"></i>
+          <span>Explore Gallery</span>
+        </a>
+        <a href="https://wa.me/916358111321?text=Hello%20Jay%20Ambe%20Decorators,%20I%20am%20interested%20in%20your%20decoration%20service." target="_blank" rel="noopener" class="btn btn-whatsapp">
+          <span class="btn-icon-circle"><i class="fa-brands fa-whatsapp"></i></span>
+          <span>WhatsApp Us</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
