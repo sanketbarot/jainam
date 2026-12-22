@@ -688,4 +688,14 @@ body.site-ready .hero-cloud-right {
   .hero-particles {
     display: none !important;
   }
+  .hero-section.hero-tunnel-section {
+    height: auto !important;
+  }
+  .hero-sticky-viewport {
+    position: relative !important;
+    height: 100svh !important;
+  }
+  .hero-scroll-hint {
+    display: none !important;
+  }
 }

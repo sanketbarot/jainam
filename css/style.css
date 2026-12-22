@@ -76,7 +76,7 @@ body {
   background-color: var(--color-bg);
   color: var(--color-text-main);
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
 }
 
@@ -501,14 +501,8 @@ ul {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
-  transform: scale(1.05);
-  animation: heroZoom 18s ease-in-out infinite alternate;
-}
-
-@keyframes heroZoom {
-  0% { transform: scale(1); }
-  100% { transform: scale(1.08); }
+  object-position: 50% 62%;
+  transform-origin: 50% 62%;
 }
 
 .hero-overlay {

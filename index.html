@@ -32,57 +32,123 @@
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body class="is-preload">
-  <!-- Next-Gen 2026 Launching Preloader (Aurora Mesh + Split Curtain + 1-by-1 Reveal) -->
+  <!-- Light-Theme Editorial Luxury Launching Preloader (Mandap Arch + Masked Reveal) -->
   <div class="intro-preloader" id="introPreloader" aria-label="Loading Jay Ambe Decorators">
     <div class="preloader-curtain preloader-curtain-left" aria-hidden="true"></div>
     <div class="preloader-curtain preloader-curtain-right" aria-hidden="true"></div>
-    <div class="preloader-light-sweep" aria-hidden="true"></div>
-    <div class="preloader-bg-glow" aria-hidden="true"></div>
 
-    <!-- Architectural Corner Brackets -->
+    <!-- Soft Pearl & Botanical Silk Aurora -->
+    <div class="preloader-aurora" aria-hidden="true">
+      <span class="aurora-blob blob-gold"></span>
+      <span class="aurora-blob blob-olive"></span>
+      <span class="aurora-blob blob-pearl"></span>
+    </div>
+
+    <div class="preloader-light-sweep" aria-hidden="true"></div>
+    <div class="preloader-dust" id="preloaderDust" aria-hidden="true"></div>
+
+    <!-- Oversized Subtle Editorial Watermark Counter -->
+    <div class="preloader-bg-num" id="preloaderBgNum" aria-hidden="true">00</div>
+
+    <!-- Delicate Mandap Arch Frame (Draws Around Viewport Center) -->
+    <svg class="preloader-arch-frame" viewBox="0 0 640 720" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <linearGradient id="archFrameGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#D9B873" />
+          <stop offset="50%" stop-color="#6F7F5E" />
+          <stop offset="100%" stop-color="#B58C45" />
+        </linearGradient>
+      </defs>
+      <path class="arch-draw-outer" d="M 90 660 L 90 290 C 90 120, 550 120, 550 290 L 550 660" fill="none" stroke="url(#archFrameGold)" stroke-width="1.6" stroke-linecap="round" />
+      <path class="arch-draw-inner" d="M 108 660 L 108 298 C 108 148, 532 148, 532 298 L 532 660" fill="none" stroke="rgba(181, 140, 69, 0.35)" stroke-width="1" stroke-dasharray="5 7" />
+    </svg>
+
+    <!-- Ornate Fine Corner Brackets -->
     <span class="preloader-corner c-tl" aria-hidden="true"></span>
     <span class="preloader-corner c-tr" aria-hidden="true"></span>
     <span class="preloader-corner c-bl" aria-hidden="true"></span>
     <span class="preloader-corner c-br" aria-hidden="true"></span>
 
     <div class="preloader-stage">
-      <!-- Dual Concentric Orbit Rings (SVG stroke-dashoffset draw & taper) -->
-      <svg class="preloader-orbit-svg" viewBox="0 0 360 360" aria-hidden="true">
+      <!-- Expanding Ripple Rings & Rotating Bead Halo -->
+      <svg class="preloader-orbit-svg" viewBox="0 0 420 420" aria-hidden="true">
         <defs>
-          <linearGradient id="orbitGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#4B5B3E" />
-            <stop offset="50%" stop-color="#78866B" />
-            <stop offset="100%" stop-color="#C8963E" />
-          </linearGradient>
-          <linearGradient id="orbitGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#E8C984" />
-            <stop offset="50%" stop-color="#6F7F5E" />
-            <stop offset="100%" stop-color="#38462E" />
+          <linearGradient id="lightGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#B58C45" />
+            <stop offset="50%" stop-color="#5B6D4D" />
+            <stop offset="100%" stop-color="#DFC389" />
           </linearGradient>
         </defs>
-        <circle class="orbit-ring orbit-ring-outer" cx="180" cy="180" r="166" fill="none" stroke="url(#orbitGrad1)" stroke-width="2.6" stroke-linecap="round" />
-        <circle class="orbit-ring orbit-ring-inner" cx="180" cy="180" r="154" fill="none" stroke="url(#orbitGrad2)" stroke-width="1.8" stroke-linecap="round" />
-        <circle class="orbit-ring-halo" cx="180" cy="180" r="174" fill="none" stroke="rgba(75, 91, 62, 0.22)" stroke-width="1" stroke-dasharray="5 7" />
+        <circle class="orbit-ring-halo" cx="210" cy="210" r="196" fill="none" stroke="rgba(75, 91, 62, 0.2)" stroke-width="1.2" stroke-dasharray="2 12" stroke-linecap="round" />
+        <circle class="orbit-ring orbit-ring-outer" cx="210" cy="210" r="182" fill="none" stroke="url(#lightGoldGrad)" stroke-width="2" stroke-linecap="round" />
+        <circle class="orbit-ring orbit-ring-inner" cx="210" cy="210" r="168" fill="none" stroke="rgba(181, 140, 69, 0.45)" stroke-width="1.2" stroke-linecap="round" />
       </svg>
 
-      <!-- Subtle Sparkle Burst on Completion -->
+      <!-- Twinkling 4-Point Sparkles -->
       <div class="preloader-sparkles" aria-hidden="true">
         <span class="p-sparkle s1">✦</span>
-        <span class="p-sparkle s2">✦</span>
+        <span class="p-sparkle s2">✧</span>
         <span class="p-sparkle s3">✦</span>
-        <span class="p-sparkle s4">✦</span>
+        <span class="p-sparkle s4">✧</span>
       </div>
 
       <div class="preloader-inner">
+        <!-- Animated Crest Seal in Warm Pearl Ring -->
         <div class="preloader-logo-wrap">
-          <img src="assets/images/logo/logo.svg" alt="Jay Ambe Decorators Logo" class="preloader-logo-img">
+          <div class="preloader-logo-ripple" aria-hidden="true"></div>
+          <div class="preloader-logo-ripple r-delay" aria-hidden="true"></div>
+          <div class="preloader-logo-sheen" aria-hidden="true"></div>
+          <svg class="preloader-crest-svg" viewBox="0 0 500 500" aria-label="Jay Ambe Decorators Crest">
+            <defs>
+              <linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFF0C4" />
+                <stop offset="48%" stop-color="#D8AE48" />
+                <stop offset="100%" stop-color="#9B6A18" />
+              </linearGradient>
+              <radialGradient id="crestDarkBg" cx="50%" cy="46%" r="54%">
+                <stop offset="0%" stop-color="#28221A" />
+                <stop offset="100%" stop-color="#110E0B" />
+              </radialGradient>
+              <filter id="crestTextGlow" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <circle class="crest-bg" cx="250" cy="250" r="228" fill="url(#crestDarkBg)" />
+            <circle class="crest-ring-outer" cx="250" cy="250" r="228" fill="none" stroke="url(#crestGold)" stroke-width="6" />
+            <circle class="crest-ring-dash" cx="250" cy="250" r="212" fill="none" stroke="url(#crestGold)" stroke-width="1.8" stroke-dasharray="7 6" />
+            <path class="crest-arch crest-arch-outer" d="M 170 340 C 170 190, 330 190, 330 340" fill="none" stroke="url(#crestGold)" stroke-width="3.4" stroke-linecap="round" />
+            <path class="crest-arch crest-arch-inner" d="M 185 340 C 185 210, 315 210, 315 340" fill="none" stroke="url(#crestGold)" stroke-width="1.8" stroke-linecap="round" />
+            <g class="crest-flame-group">
+              <path class="crest-flame" d="M 250 145 C 238 165, 238 177, 250 192 C 262 177, 262 165, 250 145 Z" fill="url(#crestGold)" filter="url(#crestTextGlow)" />
+              <circle class="crest-flame-dot" cx="250" cy="135" r="4.8" fill="#FFEAA7" />
+            </g>
+            <text class="crest-monogram" x="250" y="274" font-family="'Playfair Display', Georgia, serif" font-size="88" font-weight="700" fill="url(#crestGold)" text-anchor="middle" filter="url(#crestTextGlow)">JA</text>
+            <text class="crest-sub-1" x="250" y="328" font-family="'Cinzel', serif" font-size="18" font-weight="600" fill="#FFF7E4" letter-spacing="4" text-anchor="middle">JAY AMBE</text>
+            <text class="crest-sub-2" x="250" y="351" font-family="'Outfit', sans-serif" font-size="12" font-weight="500" fill="url(#crestGold)" letter-spacing="3.2" text-anchor="middle">DECORATORS</text>
+            <text class="crest-sub-3" x="250" y="384" font-family="'Outfit', sans-serif" font-size="10.5" fill="#C6BBA6" letter-spacing="2.4" text-anchor="middle">ESTD. 20+ YEARS</text>
+          </svg>
         </div>
+
+        <span class="preloader-eyebrow">Ahmedabad · Since 20+ Years</span>
         <div class="preloader-brand-text" id="preloaderTitle" aria-label="JAY AMBE DECORATORS"></div>
-        <div class="preloader-divider" aria-hidden="true"></div>
+        <div class="preloader-divider" aria-hidden="true">
+          <span class="preloader-divider-gem">◆</span>
+        </div>
         <p class="preloader-tagline">We Decorate Your Dreams ✨</p>
-        <div class="preloader-progress-pill" aria-hidden="true">
-          <span class="preloader-dot"></span>
-          <span id="preloaderPercent">0%</span>
+
+        <div class="preloader-loader-wrap" aria-hidden="true">
+          <div class="preloader-bar-track">
+            <span class="preloader-bar-fill" id="preloaderBarFill"></span>
+          </div>
+          <div class="preloader-progress-pill">
+            <span class="preloader-dot"></span>
+            <span id="preloaderPercent">0%</span>
+          </div>
         </div>
       </div>
     </div>
@@ -167,118 +233,124 @@
   </aside>
 
   <!-- =========================================================================
-       2. HERO BENTO SECTION (Light Cream Organic UI)
+       2. HERO TUNNEL SECTION (Full-Bleed Scroll-Zoom Entrance)
        ========================================================================= -->
-  <section class="hero-section" id="hero">
-    <div class="container">
-      <div class="hero-bento-grid">
-        <!-- Main Organic Hero Showcase -->
-        <div class="hero-bento-main">
-          <div class="hero-bg-wrapper">
-            <img src="assets/images/wedding/wedding-02.jpg" alt="Luxury Wedding Decoration by Jay Ambe Decorators" class="hero-bg-img">
-            <div class="hero-overlay"></div>
-            <!-- Luxury Hanging Pendant Lamps -->
-            <div class="hero-pendants" aria-hidden="true">
-              <div class="hero-pendant pendant-left-1">
-                <div class="pendant-cord"></div>
-                <div class="pendant-fixture">
-                  <span class="pendant-cap"></span>
-                  <span class="pendant-shade"></span>
-                  <span class="pendant-bulb"></span>
-                </div>
-                <div class="pendant-beam"></div>
-              </div>
-              <div class="hero-pendant pendant-right-1">
-                <div class="pendant-cord"></div>
-                <div class="pendant-fixture">
-                  <span class="pendant-cap"></span>
-                  <span class="pendant-shade"></span>
-                  <span class="pendant-bulb"></span>
-                </div>
-                <div class="pendant-beam"></div>
-              </div>
-            </div>
-            <div class="hero-particles" id="heroParticles" aria-hidden="true"></div>
-            <div class="floating-petals" id="floatingPetals" aria-hidden="true"></div>
-            <!-- Dreamy Cloud Parting Reveal -->
-            <div class="hero-cloud-curtain" aria-hidden="true">
-              <div class="hero-cloud hero-cloud-left"></div>
-              <div class="hero-cloud hero-cloud-right"></div>
-            </div>
-          </div>
-
-          <div class="hero-content">
-            <div class="hero-badge hero-anim-item" style="--anim-delay: 0.1s">
-              <i class="fa-solid fa-award"></i> 20+ Years of Excellence
-            </div>
-
-            <h1 class="hero-title-main hero-anim-item" style="--anim-delay: 0.25s">
-              JAY AMBE DECORATORS
-            </h1>
-
-            <p class="hero-tagline hero-anim-item" style="--anim-delay: 0.4s">
-              We Decorate Your Dreams ✨
-            </p>
-
-            <p class="hero-description hero-anim-item" style="--anim-delay: 0.55s">
-              20+ Years of Creating Beautiful Celebrations & Memorable Moments. Premium wedding setups, traditional mandap designs, and bespoke event styling.
-            </p>
-
-            <div class="hero-event-pills hero-anim-item" style="--anim-delay: 0.7s">
-              <span class="event-pill">💍 Wedding</span>
-              <span class="event-pill">🏛️ Mandap</span>
-              <span class="event-pill">💐 Reception</span>
-              <span class="event-pill">🎂 Birthday</span>
-              <span class="event-pill">💃 Garba</span>
-              <span class="event-pill">🎶 Sangeet</span>
-            </div>
-
-            <div class="hero-cta-group hero-anim-item" style="--anim-delay: 0.85s">
-              <a href="#gallery" class="btn btn-primary" id="heroExploreBtn">
-                <span>Explore Our Work</span> <span class="btn-icon-circle"><i class="fa-solid fa-arrow-right"></i></span>
-              </a>
-              <a href="https://wa.me/916358111321?text=Hello%20Jay%20Ambe%20Decorators,%20I%20am%20interested%20in%20your%20decoration%20service." target="_blank" rel="noopener" class="btn btn-whatsapp" id="heroWhatsAppBtn">
-                <span class="btn-icon-circle"><i class="fa-brands fa-whatsapp"></i></span> <span>WhatsApp Us</span>
-              </a>
-            </div>
-          </div>
+  <section class="hero-section hero-tunnel-section" id="hero">
+    <div class="hero-sticky-viewport" id="heroStickyViewport">
+      <div class="hero-bg-wrapper" aria-hidden="true">
+        <div class="hero-tunnel-layer" id="heroTunnelLayer">
+          <img
+            src="assets/images/wedding/wedding-02-hero-hd.jpg"
+            alt="Luxury Wedding Floral Chandelier Tunnel by Jay Ambe Decorators"
+            class="hero-bg-img"
+            id="heroTunnelImg"
+            width="2496"
+            height="1664"
+            decoding="sync"
+            fetchpriority="high"
+          >
         </div>
+        <div class="hero-overlay" id="heroOverlay"></div>
+        <div class="hero-tunnel-glow" id="heroTunnelGlow"></div>
+        <div class="hero-tunnel-vignette" id="heroTunnelVignette"></div>
+        <div class="hero-particles" id="heroParticles"></div>
+        <div class="floating-petals" id="floatingPetals"></div>
+        <!-- Dreamy Cloud Parting Reveal -->
+        <div class="hero-cloud-curtain">
+          <div class="hero-cloud hero-cloud-left"></div>
+          <div class="hero-cloud hero-cloud-right"></div>
+        </div>
+      </div>
 
-        <!-- Right Bento Column (Organic Widget + Quick Card) -->
-        <div class="hero-bento-side">
-          <div class="hero-bento-blob-card hero-anim-item" style="--anim-delay: 0.45s">
-            <img src="assets/images/mandap/mandap-02.jpg" alt="Mandap Decoration Ahmedabad" class="bento-blob-img">
-            <div class="bento-blob-overlay"></div>
-            <div class="bento-blob-content">
-              <span class="bento-stat-big">1500+</span>
-              <span class="bento-stat-sub"><i class="fa-solid fa-location-dot"></i> Ognaj, Ahmedabad</span>
-            </div>
+      <div class="container hero-content-container">
+        <div class="hero-content" id="heroContent">
+          <div class="hero-badge hero-anim-item" style="--anim-delay: 0.1s">
+            <i class="fa-solid fa-award"></i> 20+ Years of Excellence
           </div>
 
-          <div class="hero-bento-info-card hero-anim-item" style="--anim-delay: 0.65s">
-            <div class="bento-info-header">
-              <span>Signature Studio</span>
-              <i class="fa-solid fa-ellipsis"></i>
-            </div>
-            <a href="#speciality" class="bento-info-item">
-              <img src="assets/images/mandap/mandap-02.jpg" alt="Wedding & Mandap" class="bento-thumb">
-              <div class="bento-info-meta">
-                <h4>Wedding & Mandap</h4>
-                <p><i class="fa-regular fa-star"></i> 50+ Custom Themes</p>
-                <p><i class="fa-solid fa-user-tie"></i> Jainam Patel</p>
-              </div>
-              <span class="bento-arrow-circle"><i class="fa-solid fa-arrow-right"></i></span>
+          <h1 class="hero-title-main hero-anim-item" style="--anim-delay: 0.25s">
+            JAY AMBE DECORATORS
+          </h1>
+
+          <p class="hero-tagline hero-anim-item" style="--anim-delay: 0.4s">
+            We Decorate Your Dreams ✨
+          </p>
+
+          <p class="hero-description hero-anim-item" style="--anim-delay: 0.55s">
+            20+ Years of Creating Beautiful Celebrations &amp; Memorable Moments. Premium wedding setups, traditional mandap designs, and bespoke event styling.
+          </p>
+
+          <div class="hero-event-pills hero-anim-item" style="--anim-delay: 0.7s">
+            <span class="event-pill">💍 Wedding</span>
+            <span class="event-pill">🏛️ Mandap</span>
+            <span class="event-pill">💐 Reception</span>
+            <span class="event-pill">🎂 Birthday</span>
+            <span class="event-pill">💃 Garba</span>
+            <span class="event-pill">🎶 Sangeet</span>
+          </div>
+
+          <div class="hero-cta-group hero-anim-item" style="--anim-delay: 0.85s">
+            <a href="#gallery" class="btn btn-primary" id="heroExploreBtn">
+              <span>Explore Our Work</span> <span class="btn-icon-circle"><i class="fa-solid fa-arrow-right"></i></span>
             </a>
-            <a href="#enquiry" class="bento-quick-book-btn">
-              <span>Book Free Consultation</span>
-              <span class="bento-arrow-circle"><i class="fa-solid fa-arrow-right"></i></span>
+            <a href="https://wa.me/916358111321?text=Hello%20Jay%20Ambe%20Decorators,%20I%20am%20interested%20in%20your%20decoration%20service." target="_blank" rel="noopener" class="btn btn-whatsapp" id="heroWhatsAppBtn">
+              <span class="btn-icon-circle"><i class="fa-brands fa-whatsapp"></i></span> <span>WhatsApp Us</span>
             </a>
           </div>
         </div>
       </div>
 
-      <!-- Floating Quick-Event Pill Bar (Bahria Image Style) -->
-      <div class="hero-quick-bar hero-anim-item" style="--anim-delay: 0.95s">
+      <!-- Scroll To Enter Hint -->
+      <div class="hero-scroll-hint" id="heroScrollHint" aria-hidden="true">
+        <div class="scroll-mouse">
+          <div class="scroll-wheel"></div>
+        </div>
+        <span>Scroll to Enter</span>
+      </div>
+
+      <!-- Subtle Tunnel Progress Line -->
+      <div class="hero-tunnel-progress" aria-hidden="true">
+        <span class="hero-tunnel-progress-fill" id="heroTunnelProgressFill"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Highlights & Quick-Event Pill Bar (Seamless Reveal After Tunnel) -->
+  <div class="hero-highlights-section">
+    <div class="container">
+      <div class="hero-highlights-grid">
+        <div class="hero-bento-blob-card">
+          <img src="assets/images/mandap/mandap-02.jpg" alt="Mandap Decoration Ahmedabad" class="bento-blob-img">
+          <div class="bento-blob-overlay"></div>
+          <div class="bento-blob-content">
+            <span class="bento-stat-big">1500+</span>
+            <span class="bento-stat-sub"><i class="fa-solid fa-location-dot"></i> Ognaj, Ahmedabad</span>
+          </div>
+        </div>
+
+        <div class="hero-bento-info-card">
+          <div class="bento-info-header">
+            <span>Signature Studio</span>
+            <i class="fa-solid fa-ellipsis"></i>
+          </div>
+          <a href="#speciality" class="bento-info-item">
+            <img src="assets/images/mandap/mandap-02.jpg" alt="Wedding & Mandap" class="bento-thumb">
+            <div class="bento-info-meta">
+              <h4>Wedding &amp; Mandap</h4>
+              <p><i class="fa-regular fa-star"></i> 50+ Custom Themes</p>
+              <p><i class="fa-solid fa-user-tie"></i> Jainam Patel</p>
+            </div>
+            <span class="bento-arrow-circle"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+          <a href="#enquiry" class="bento-quick-book-btn">
+            <span>Book Free Consultation</span>
+            <span class="bento-arrow-circle"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Floating Quick-Event Pill Bar -->
+      <div class="hero-quick-bar">
         <div class="quick-bar-pills">
           <a href="#gallery" class="quick-bar-pill active" data-quick-filter="wedding"><i class="fa-solid fa-ring"></i> Wedding</a>
           <a href="#gallery" class="quick-bar-pill" data-quick-filter="mandap"><i class="fa-solid fa-gopuram"></i> Mandap</a>
@@ -291,7 +363,7 @@
         </a>
       </div>
     </div>
-  </section>
+  </div>
 
   <!-- Kinetic Editorial Marquee Strip -->
   <div class="luxury-marquee-bar" aria-hidden="true">

@@ -8,10 +8,13 @@
 document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // --- 0. Launching Preloader (Light Sweep + Logo + 1-by-1 Text + Orbit Rings) ---
+  // --- 0. Light-Theme Editorial Luxury Launching Preloader (Arch + Pearl + Gold) ---
   const introPreloader = document.getElementById('introPreloader');
   const preloaderTitle = document.getElementById('preloaderTitle');
   const preloaderSkipBtn = document.getElementById('preloaderSkipBtn');
+  const preloaderDust = document.getElementById('preloaderDust');
+  const preloaderBarFill = document.getElementById('preloaderBarFill');
+  const preloaderBgNum = document.getElementById('preloaderBgNum');
 
   const finishPreloader = () => {
     if (!introPreloader || introPreloader.classList.contains('is-done')) return;
@@ -20,17 +23,35 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('site-ready');
     setTimeout(() => {
       introPreloader.style.display = 'none';
-    }, 1000);
+    }, 1150);
   };
 
   if (introPreloader && preloaderTitle) {
     if (prefersReducedMotion) {
       finishPreloader();
     } else {
+      if (preloaderDust) {
+        const dustCount = window.innerWidth < 768 ? 14 : 24;
+        for (let i = 0; i < dustCount; i++) {
+          const d = document.createElement('span');
+          d.className = 'preloader-dust-speck';
+          const size = (Math.random() * 4 + 2).toFixed(1);
+          d.style.width = `${size}px`;
+          d.style.height = `${size}px`;
+          d.style.left = `${(Math.random() * 94 + 3).toFixed(1)}%`;
+          d.style.top = `${(Math.random() * 88 + 8).toFixed(1)}%`;
+          d.style.setProperty('--d-dur', `${(Math.random() * 3.4 + 3.2).toFixed(1)}s`);
+          d.style.setProperty('--d-delay', `${(Math.random() * 2).toFixed(2)}s`);
+          d.style.setProperty('--d-drift', `${((Math.random() - 0.5) * 38).toFixed(0)}px`);
+          d.style.setProperty('--d-op', (Math.random() * 0.45 + 0.25).toFixed(2));
+          preloaderDust.appendChild(d);
+        }
+      }
+
       const brandWords = ['JAY', 'AMBE', 'DECORATORS'];
       let charIndex = 0;
-      const baseDelay = 0.65;
-      const stepDelay = 0.065;
+      const baseDelay = 0.72;
+      const stepDelay = 0.048;
 
       brandWords.forEach((word) => {
         const wordSpan = document.createElement('span');
@@ -49,19 +70,21 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       const preloaderPercent = document.getElementById('preloaderPercent');
-      if (preloaderPercent) {
-        const totalDur = 3300;
-        const startTs = performance.now();
-        const tickPercent = (now) => {
-          if (introPreloader.classList.contains('is-done')) return;
-          const pct = Math.min(Math.round(((now - startTs) / totalDur) * 100), 100);
-          preloaderPercent.textContent = `${pct}%`;
-          if (pct < 100) requestAnimationFrame(tickPercent);
-        };
-        requestAnimationFrame(tickPercent);
-      }
+      const totalDur = 3050;
+      const startTs = performance.now();
+      const tickPercent = (now) => {
+        if (introPreloader.classList.contains('is-done')) return;
+        const linear = Math.min((now - startTs) / totalDur, 1);
+        const eased = 1 - Math.pow(1 - linear, 2.2);
+        const pct = Math.round(eased * 100);
+        if (preloaderPercent) preloaderPercent.textContent = `${pct}%`;
+        if (preloaderBgNum) preloaderBgNum.textContent = String(pct).padStart(2, '0');
+        if (preloaderBarFill) preloaderBarFill.style.transform = `scaleX(${eased.toFixed(4)})`;
+        if (linear < 1) requestAnimationFrame(tickPercent);
+      };
+      requestAnimationFrame(tickPercent);
 
-      const preloaderTimer = setTimeout(finishPreloader, 3550);
+      const preloaderTimer = setTimeout(finishPreloader, 3250);
 
       if (preloaderSkipBtn) {
         preloaderSkipBtn.addEventListener('click', () => {
@@ -75,29 +98,172 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('site-ready');
   }
 
-  // --- 1. Sticky Navbar, Scroll Progress Bar, Scrollspy & Back to Top ---
+  // --- 1. Sticky Navbar, Scroll Progress Bar, Scrollspy, Back to Top & Tunnel Hero ---
   const header = document.getElementById('siteHeader');
   const backToTopBtn = document.getElementById('backToTop');
   const scrollProgress = document.getElementById('scrollProgress');
   const navLinks = document.querySelectorAll('.nav-links .nav-link');
   const sections = document.querySelectorAll('section[id]');
 
+  // Tunnel Hero Elements
+  const heroSection = document.getElementById('hero');
+  const heroTunnelLayer = document.getElementById('heroTunnelLayer');
+  const heroTunnelImg = document.getElementById('heroTunnelImg');
+  const heroOverlay = document.getElementById('heroOverlay');
+  const heroTunnelGlow = document.getElementById('heroTunnelGlow');
+  const heroTunnelVignette = document.getElementById('heroTunnelVignette');
+  const heroContent = document.getElementById('heroContent');
+  const heroScrollHint = document.getElementById('heroScrollHint');
+  const heroTunnelProgressFill = document.getElementById('heroTunnelProgressFill');
+  const heroParticlesEl = document.getElementById('heroParticles');
+  const floatingPetalsEl = document.getElementById('floatingPetals');
+
+  const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
+
   let sectionOffsets = [];
+  let heroMaxScroll = 0;
+  let heroEndScroll = 0;
+
   const cacheSectionOffsets = () => {
     sectionOffsets = Array.from(sections).map(sec => ({
       id: sec.getAttribute('id'),
       top: sec.offsetTop - 140
     }));
+    if (heroSection) {
+      heroMaxScroll = Math.max(heroSection.offsetHeight - window.innerHeight, 1);
+      heroEndScroll = heroSection.offsetTop + heroMaxScroll;
+    }
   };
   cacheSectionOffsets();
   window.addEventListener('resize', cacheSectionOffsets, { passive: true });
+  window.addEventListener('load', cacheSectionOffsets, { passive: true });
+
+  // Smooth Lerp Scroll-Zoom Controller for Wedding Tunnel Hero
+  let targetTunnelProgress = 0;
+  let currentTunnelProgress = 0;
+  let tunnelRafId = null;
+  let hasTunnelSnapped = false;
+
+  const applyTunnelFrame = (p) => {
+    if (!heroSection || prefersReducedMotion) return;
+
+    const isMobile = window.innerWidth <= 768;
+    const eased = p * p * (3 - 2 * p);
+    const maxScale = isMobile ? 1.32 : 1.44;
+
+    // 1. Crisp, restrained forward zoom straight into the red-carpet vanishing point (zero pixel blur!)
+    const tunnelScale = 1 + eased * (maxScale - 1);
+    const driftY = -1.2 * eased;
+    if (heroTunnelLayer) {
+      heroTunnelLayer.style.transform = `translate3d(0, ${driftY.toFixed(3)}%, 0) scale(${tunnelScale.toFixed(4)})`;
+    } else if (heroTunnelImg) {
+      heroTunnelImg.style.transform = `translate3d(0, ${driftY.toFixed(3)}%, 0) scale(${tunnelScale.toFixed(4)})`;
+    }
+
+    // 2. Lift dark scrim smoothly so chandeliers, roses & deep red carpet stay vivid and crisp
+    if (heroOverlay) {
+      const overlayFade = clamp01((p - 0.04) / 0.55);
+      heroOverlay.style.opacity = (1 - overlayFade * 0.72).toFixed(3);
+    }
+
+    // 3. Subtle warm sparkle at the far doorway (no milky screen haze!)
+    if (heroTunnelGlow) {
+      const glowOpacity = 0.16 + eased * 0.22;
+      heroTunnelGlow.style.opacity = glowOpacity.toFixed(3);
+    }
+
+    // 4. Gentle rich edge vignette for natural depth
+    if (heroTunnelVignette) {
+      heroTunnelVignette.style.opacity = (0.34 + Math.sin(p * Math.PI) * 0.22).toFixed(3);
+    }
+
+    // 5. Rush ambient golden particles & petals outward past camera
+    const particleScale = 1 + eased * 0.65;
+    const particleOpacity = clamp01(1 - (p - 0.75) / 0.25);
+    if (heroParticlesEl) {
+      heroParticlesEl.style.transformOrigin = '50% 60%';
+      heroParticlesEl.style.transform = `scale(${particleScale.toFixed(3)})`;
+      heroParticlesEl.style.opacity = particleOpacity.toFixed(3);
+    }
+    if (floatingPetalsEl) {
+      floatingPetalsEl.style.transformOrigin = '50% 60%';
+      floatingPetalsEl.style.transform = `scale(${(1 + eased * 0.5).toFixed(3)})`;
+      floatingPetalsEl.style.opacity = particleOpacity.toFixed(3);
+    }
+
+    // 6. Scale hero text forward & fade out cleanly so tunnel shines unobstructed
+    if (heroContent) {
+      const textFade = clamp01((p - 0.02) / 0.42);
+      const textEased = textFade * textFade * (3 - 2 * textFade);
+      const textOpacity = 1 - textEased;
+      const textScale = 1 + textEased * 0.12;
+      const textY = -30 * textEased;
+      heroContent.style.opacity = textOpacity.toFixed(3);
+      heroContent.style.transform = `translate3d(0, ${textY.toFixed(2)}px, 0) scale(${textScale.toFixed(4)})`;
+      heroContent.style.pointerEvents = textOpacity < 0.08 ? 'none' : 'auto';
+    }
+
+    // 7. Hide "Scroll to Enter" cue right after scrolling begins
+    if (heroScrollHint) {
+      if (p > 0.001 || document.body.classList.contains('site-ready')) {
+        const hintFade = clamp01(p / 0.12);
+        const hintOpacity = 1 - hintFade;
+        heroScrollHint.style.opacity = hintOpacity.toFixed(3);
+        heroScrollHint.style.transform = `translate3d(-50%, ${(hintFade * 12).toFixed(2)}px, 0)`;
+      }
+    }
+
+    // 8. Tunnel depth progress indicator
+    if (heroTunnelProgressFill) {
+      heroTunnelProgressFill.style.transform = `scaleX(${p.toFixed(4)})`;
+    }
+  };
+
+  const tickTunnel = () => {
+    const delta = targetTunnelProgress - currentTunnelProgress;
+    if (!hasTunnelSnapped || Math.abs(delta) < 0.0005) {
+      currentTunnelProgress = targetTunnelProgress;
+      hasTunnelSnapped = true;
+      applyTunnelFrame(currentTunnelProgress);
+      tunnelRafId = null;
+      return;
+    }
+    currentTunnelProgress += delta * 0.15;
+    applyTunnelFrame(currentTunnelProgress);
+    tunnelRafId = window.requestAnimationFrame(tickTunnel);
+  };
 
   let scrollTicking = false;
   const handleScroll = () => {
     const scrollY = window.scrollY;
 
+    if (heroSection && !prefersReducedMotion) {
+      const rect = heroSection.getBoundingClientRect();
+      targetTunnelProgress = clamp01(-rect.top / heroMaxScroll);
+      if (tunnelRafId === null) {
+        tunnelRafId = window.requestAnimationFrame(tickTunnel);
+      }
+    }
+
+    // Subtle scroll-linked parallax on speciality & highlight images further down the page
+    if (!prefersReducedMotion) {
+      const parallaxImgs = document.querySelectorAll('.bento-blob-img, .speciality-img');
+      const vh = window.innerHeight;
+      parallaxImgs.forEach(img => {
+        const r = img.getBoundingClientRect();
+        if (r.bottom > -120 && r.top < vh + 120) {
+          const progress = (r.top + r.height * 0.5 - vh * 0.5) / vh;
+          const shiftY = Math.max(-14, Math.min(14, progress * -20));
+          img.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0) scale(1.06)`;
+        }
+      });
+    }
+
     if (header) {
-      header.classList.toggle('scrolled', scrollY > 50);
+      const navThreshold = heroSection && !prefersReducedMotion
+        ? Math.max(heroEndScroll - 140, 120)
+        : 50;
+      header.classList.toggle('scrolled', scrollY > navThreshold);
     }
 
     if (backToTopBtn) {
