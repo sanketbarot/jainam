@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3E7C4" />
+      <stop offset="50%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#996515" />
+    </linearGradient>
+    <radialGradient id="darkBg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#24262B" />
+      <stop offset="100%" stop-color="#121316" />
+    </radialGradient>
+    <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background Circle -->
+  <circle cx="250" cy="250" r="230" fill="url(#darkBg)" stroke="url(#goldGrad)" stroke-width="6" />
+  <circle cx="250" cy="250" r="215" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" stroke-dasharray="6,4" />
+
+  <!-- Floral / Mandap Arch Motif -->
+  <path d="M 170 340 C 170 190, 330 190, 330 340" fill="none" stroke="url(#goldGrad)" stroke-width="3" />
+  <path d="M 185 340 C 185 210, 315 210, 315 340" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" />
+  
+  <!-- Central Kalash / Diya Motif Top -->
+  <path d="M 250 145 C 240 165, 240 175, 250 190 C 260 175, 260 165, 250 145 Z" fill="url(#goldGrad)" />
+  <circle cx="250" cy="138" r="4" fill="url(#goldGrad)" />
+
+  <!-- Monogram Initials JA -->
+  <text x="250" y="270" font-family="'Playfair Display', serif" font-size="82" font-weight="bold" fill="url(#goldGrad)" text-anchor="middle" filter="url(#goldGlow)">JA</text>
+
+  <!-- Brand Typography -->
+  <text x="250" y="325" font-family="'Cinzel', serif" font-size="18" font-weight="600" fill="#FFFFFF" letter-spacing="4" text-anchor="middle">JAY AMBE</text>
+  <text x="250" y="348" font-family="'Outfit', sans-serif" font-size="12" font-weight="500" fill="url(#goldGrad)" letter-spacing="3" text-anchor="middle">DECORATORS</text>
+  <text x="250" y="380" font-family="'Outfit', sans-serif" font-size="10" fill="#A0A4B0" letter-spacing="2" text-anchor="middle">ESTD. 20+ YEARS</text>
+</svg>

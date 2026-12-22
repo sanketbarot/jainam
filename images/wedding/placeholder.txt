@@ -1,2 +1,0 @@
-# Category Asset Directory
-Place images for this category here. The website will reference images from this directory.
