@@ -1,49 +1,66 @@
 /* ==========================================================================
-   JAY AMBE DECORATORS — Responsive Layouts & Mobile Navigation
+   JAY AMBE DECORATORS — App-Grade Responsive & Mobile-First Layouts
+   Native-App Style Floating Dock, Swipeable Carousels & 2-Col Bento Grids
    ========================================================================== */
 
-/* Mobile Floating Bottom Bar */
+/* Floating Frosted-Pearl Mobile App Dock */
 .mobile-bottom-bar {
   display: none;
   position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background: rgba(18, 19, 22, 0.98);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-top: 1px solid rgba(197, 160, 89, 0.3);
-  padding: 10px 16px;
+  bottom: 12px;
+  left: 14px;
+  right: 14px;
+  width: auto;
+  background: rgba(252, 251, 249, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 2px solid rgba(255, 255, 255, 0.96);
+  border-radius: 9999px;
+  padding: 6px;
   z-index: 999;
-  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 16px 38px rgba(56, 70, 46, 0.2),
+              0 4px 12px rgba(56, 70, 46, 0.08);
 }
 
 .mobile-bottom-bar-inner {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  grid-template-columns: 1fr 1fr 1.15fr;
+  gap: 6px;
 }
 
 .mobile-bottom-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 12px;
-  border-radius: var(--radius-full);
-  font-size: 0.9rem;
+  gap: 6px;
+  padding: 11px 10px;
+  border-radius: 9999px;
+  font-size: 0.84rem;
   font-weight: 700;
   text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mobile-bottom-btn:active {
+  transform: scale(0.95);
 }
 
 .mobile-bottom-btn.btn-call {
-  background: var(--gold-gradient);
-  color: #121316;
+  background: linear-gradient(135deg, #5C6D4D 0%, #4B5B3E 55%, #37452D 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 14px rgba(75, 91, 62, 0.25);
+}
+
+.mobile-bottom-btn.btn-book {
+  background: #EFECE6;
+  color: #232721;
+  border: 1px solid rgba(75, 91, 62, 0.16);
 }
 
 .mobile-bottom-btn.btn-wa {
   background: #25D366;
   color: #FFFFFF;
+  box-shadow: 0 6px 14px rgba(37, 211, 102, 0.25);
 }
 
 /* ==========================================================================
@@ -80,93 +97,320 @@
     grid-template-columns: repeat(2, 1fr);
     gap: 32px;
   }
-  
+
   .why-us-grid {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 32px;
   }
 
   .experience-grid {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 32px;
   }
 }
 
-/* Tablets & Mobile Devices (max-width: 768px) */
+/* Mobile App-Style Experience (max-width: 768px) */
 @media screen and (max-width: 768px) {
   body {
-    padding-bottom: 70px; /* space for mobile bottom bar */
+    padding-bottom: 0;
   }
 
-  .mobile-bottom-bar {
-    display: block;
+  /* Light Theme Mobile Drawer */
+  .mobile-nav-drawer {
+    background: #F5F2EE;
+    color: #232721;
+    border-left: 2px solid #FFFFFF;
+  }
+
+  .mobile-drawer-header {
+    border-bottom-color: rgba(75, 91, 62, 0.14);
+  }
+
+  .mobile-drawer-header .brand-title {
+    color: #232721;
+  }
+
+  .close-drawer-btn {
+    background: #FFFFFF;
+    color: #232721;
+    box-shadow: 0 4px 12px rgba(68, 72, 60, 0.1);
+  }
+
+  .mobile-nav-link {
+    color: #232721;
+    background: #FCFBF9;
+    border-radius: 16px;
+    padding: 13px 16px;
+    margin-bottom: 8px;
+    border: 1.5px solid #FFFFFF;
+    box-shadow: 0 4px 12px rgba(68, 72, 60, 0.06);
+  }
+
+  .mobile-nav-link i {
+    color: #4B5B3E;
   }
 
   .back-to-top-btn {
-    bottom: 85px;
-    right: 20px;
+    bottom: 20px;
+    right: 16px;
     width: 42px;
     height: 42px;
     font-size: 1rem;
   }
 
   .section-header {
-    margin-bottom: 36px;
+    margin-bottom: 28px;
+  }
+
+  /* Compact Hero & Side-by-Side Bento on Mobile */
+  .hero-section {
+    padding: 88px 0 36px;
+    text-align: center;
+  }
+
+  .hero-bento-main {
+    min-height: 390px;
+    padding: 28px 20px;
+    border-radius: 28px 40px 28px 36px;
+  }
+
+  .hero-title-main {
+    font-size: 1.95rem;
+  }
+
+  .hero-description {
+    font-size: 0.92rem;
+    margin-bottom: 16px;
+  }
+
+  .hero-event-pills {
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  .event-pill {
+    font-size: 0.75rem;
+    padding: 5px 10px;
+  }
+
+  .hero-cta-group {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .hero-cta-group .btn {
+    flex: 1 1 140px;
+    padding: 12px 14px;
+    font-size: 0.86rem;
+  }
+
+  .hero-bento-side {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .hero-bento-blob-card {
+    min-height: 170px;
+    border-radius: 28px 42px 28px 38px;
+  }
+
+  /* Horizontal Single-Row Quick-Event Pill Strip */
+  .hero-quick-bar {
+    flex-direction: row;
+    padding: 6px 8px;
+    border-radius: 9999px;
+    margin-top: 16px;
+  }
+
+  .quick-bar-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-right: 4px;
+  }
+
+  .quick-bar-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .quick-bar-pill {
+    white-space: nowrap;
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+
+  .quick-bar-search-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  /* 3-Column Compact Lavender Stats Strip (Matches Reference Image!) */
+  .stats-counter-row {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .stats-counter-row .stat-item {
+    padding: 14px 8px;
+    border-radius: 18px;
+  }
+
+  .stats-counter-row .stat-number {
+    font-size: 1.45rem;
+  }
+
+  .stats-counter-row .stat-label {
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+
+  .experience-card-box {
+    padding: 26px 20px;
   }
 
   .speciality-grid {
     grid-template-columns: 1fr;
+    gap: 18px;
   }
 
+  .speciality-img-wrapper {
+    height: 210px;
+  }
+
+  /* Horizontal Swipeable App Carousel for 13 Services */
   .services-grid {
-    grid-template-columns: 1fr;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    padding: 6px 4px 16px;
+    margin: 0 -4px;
+    scrollbar-width: none;
   }
 
+  .services-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .service-card {
+    flex: 0 0 76vw;
+    max-width: 290px;
+    scroll-snap-align: start;
+    padding: 24px 20px;
+  }
+
+  /* Horizontal Scrollable Gallery Filter Pills */
+  .gallery-filters-wrapper {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding: 4px 2px 12px;
+    gap: 8px;
+    scrollbar-width: none;
+  }
+
+  .gallery-filters-wrapper::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 8px 16px;
+    font-size: 0.82rem;
+  }
+
+  /* 2-Column Compact Gallery Bento Grid on Mobile */
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .gallery-item {
+    padding: 5px;
+    border-radius: 18px;
+    height: 185px;
+  }
+
+  .gallery-item:nth-child(3n+1) {
+    border-radius: 18px 26px 18px 22px;
+  }
+
+  .gallery-item .gallery-img {
+    border-radius: 14px;
+  }
+
+  .gallery-overlay {
+    inset: 5px;
+    border-radius: 14px;
+    padding: 12px;
+  }
+
+  .gallery-item-title {
+    font-size: 0.85rem;
+  }
+
+  /* 2-Column Compact Why-Us Pillars */
   .why-pillars-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 
+  /* Horizontal Swipeable Testimonials on Mobile */
   .testimonials-grid {
-    grid-template-columns: 1fr;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    padding: 6px 4px 16px;
+    scrollbar-width: none;
+  }
+
+  .testimonials-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .testimonial-card {
+    flex: 0 0 84vw;
+    max-width: 340px;
+    scroll-snap-align: start;
   }
 
   .form-grid {
     grid-template-columns: 1fr;
   }
 
-  .stats-counter-row {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .contact-grid {
-    grid-template-columns: 1fr;
-  }
-
   .enquiry-wrapper {
-    padding: 34px 22px;
+    padding: 28px 18px;
+    border-radius: 26px;
   }
 
-  .experience-card-box {
-    padding: 32px 24px;
+  /* 2x2 Bento Contact Grid on Mobile */
+  .contact-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
   }
 
-  .hero-section {
-    padding: 110px 0 60px;
-    text-align: center;
+  .contact-card {
+    padding: 20px 12px;
+    border-radius: 20px;
   }
 
-  .hero-cta-group {
-    flex-direction: column;
-    width: 100%;
+  .contact-card h4 {
+    font-size: 0.85rem;
   }
 
-  .hero-cta-group .btn {
-    width: 100%;
+  .contact-card p,
+  .contact-card a {
+    font-size: 0.78rem !important;
   }
 
   .footer-top-grid {
     grid-template-columns: 1fr;
+    gap: 24px;
   }
 
   .footer-bottom {
@@ -174,53 +418,31 @@
     text-align: center;
   }
 
-  .lightbox-prev {
-    left: 10px;
-  }
-
-  .lightbox-next {
-    right: 10px;
-  }
-
-  .lightbox-close {
-    top: 15px;
-    right: 15px;
-  }
+  .lightbox-prev { left: 10px; }
+  .lightbox-next { right: 10px; }
+  .lightbox-close { top: 15px; right: 15px; }
 }
 
 /* Small Mobile (max-width: 480px) */
 @media screen and (max-width: 480px) {
   .container {
-    padding: 0 16px;
+    padding: 0 14px;
   }
 
   .brand-title {
-    font-size: 1.1rem;
+    font-size: 1rem;
   }
 
   .brand-subtitle {
-    font-size: 0.58rem;
-    letter-spacing: 1.8px;
+    font-size: 0.54rem;
+    letter-spacing: 1.5px;
   }
 
   .nav-call-btn {
     display: none;
   }
 
-  .gallery-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .gallery-filters-wrapper {
-    gap: 6px;
-  }
-
-  .filter-btn {
-    padding: 7px 14px;
-    font-size: 0.8rem;
-  }
-
-  .speciality-img-wrapper {
-    height: 220px;
+  .gallery-item {
+    height: 165px;
   }
 }

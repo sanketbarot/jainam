@@ -53,22 +53,78 @@ body.is-preload {
   position: fixed;
   inset: 0;
   z-index: 10000;
-  background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F7F4ED 62%, #EDE6D8 100%);
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
   overflow: hidden;
-  transition: opacity 0.85s cubic-bezier(0.77, 0, 0.175, 1),
-              transform 0.95s cubic-bezier(0.77, 0, 0.175, 1),
-              visibility 0.95s ease;
+  transition: visibility 0.95s ease;
+}
+
+.preloader-curtain {
+  position: absolute;
+  top: 0;
+  width: 50.5%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F5F2EE 65%, #EAE5F0 100%);
+  z-index: 0;
+  transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1);
+  will-change: transform;
+}
+
+.preloader-curtain-left {
+  left: 0;
+  border-right: 1px solid rgba(181, 140, 69, 0.28);
+}
+
+.preloader-curtain-right {
+  right: 0;
+  border-left: 1px solid rgba(181, 140, 69, 0.28);
+}
+
+.intro-preloader.is-done .preloader-curtain-left {
+  transform: translateX(-102%);
+}
+
+.intro-preloader.is-done .preloader-curtain-right {
+  transform: translateX(102%);
+}
+
+.intro-preloader.is-done .preloader-stage,
+.intro-preloader.is-done .preloader-corner,
+.intro-preloader.is-done .preloader-skip-btn,
+.intro-preloader.is-done .preloader-bg-glow {
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.35s ease, transform 0.4s ease;
 }
 
 .intro-preloader.is-done {
-  opacity: 0;
-  transform: scale(1.04);
   visibility: hidden;
   pointer-events: none;
+}
+
+/* Architectural Corner Brackets */
+.preloader-corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  z-index: 3;
+  border-color: rgba(75, 91, 62, 0.38);
+  border-style: solid;
+  pointer-events: none;
+  opacity: 0;
+  animation: cornerFadeIn 0.6s ease 0.25s forwards;
+}
+
+.preloader-corner.c-tl { top: 22px; left: 22px; border-width: 2px 0 0 2px; border-radius: 6px 0 0 0; }
+.preloader-corner.c-tr { top: 22px; right: 22px; border-width: 2px 2px 0 0; border-radius: 0 6px 0 0; }
+.preloader-corner.c-bl { bottom: 22px; left: 22px; border-width: 0 0 2px 2px; border-radius: 0 0 0 6px; }
+.preloader-corner.c-br { bottom: 22px; right: 22px; border-width: 0 2px 2px 0; border-radius: 0 0 6px 0; }
+
+@keyframes cornerFadeIn {
+  to { opacity: 1; }
 }
 
 /* Step 1: Chromatic Diagonal Light Streak Sweep (0.0s - 0.7s) */
@@ -347,6 +403,38 @@ body.is-preload {
 
 @keyframes preloaderTaglineIn {
   to { opacity: 1; transform: translateY(0); }
+}
+
+.preloader-progress-pill {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid #FFFFFF;
+  box-shadow: 0 6px 16px rgba(68, 72, 60, 0.1);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--teal-dark);
+  opacity: 0;
+  animation: preloaderTaglineIn 0.45s ease 0.4s forwards;
+}
+
+.preloader-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal-primary);
+  box-shadow: 0 0 8px rgba(75, 91, 62, 0.6);
+  animation: dotPulse 1s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.55; }
 }
 
 .preloader-skip-btn {

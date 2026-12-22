@@ -48,6 +48,19 @@ document.addEventListener('DOMContentLoaded', () => {
         preloaderTitle.appendChild(wordSpan);
       });
 
+      const preloaderPercent = document.getElementById('preloaderPercent');
+      if (preloaderPercent) {
+        const totalDur = 3300;
+        const startTs = performance.now();
+        const tickPercent = (now) => {
+          if (introPreloader.classList.contains('is-done')) return;
+          const pct = Math.min(Math.round(((now - startTs) / totalDur) * 100), 100);
+          preloaderPercent.textContent = `${pct}%`;
+          if (pct < 100) requestAnimationFrame(tickPercent);
+        };
+        requestAnimationFrame(tickPercent);
+      }
+
       const preloaderTimer = setTimeout(finishPreloader, 3550);
 
       if (preloaderSkipBtn) {
