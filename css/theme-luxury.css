@@ -618,12 +618,11 @@ body.is-preload {
 /* Floating Quick-Event Pill Bar (Bahria Image Style) */
 .hero-quick-bar {
   margin-top: 24px;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.96);
   border: 2px solid #FFFFFF;
   border-radius: 9999px;
   padding: 8px 10px;
-  box-shadow: 0 18px 40px rgba(68, 72, 60, 0.12);
+  box-shadow: 0 14px 32px rgba(68, 72, 60, 0.11);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -722,15 +721,8 @@ body.is-preload {
   overflow: hidden;
   border: 6px solid #FFFDF9;
   box-shadow:
-    0 26px 58px rgba(120, 102, 74, 0.2),
-    0 6px 18px rgba(120, 102, 74, 0.1);
-  animation: heroBlobFloat 10s ease-in-out infinite alternate;
-}
-
-@keyframes heroBlobFloat {
-  0% { border-radius: 44px 68px 48px 62px; }
-  50% { border-radius: 56px 50px 64px 44px; }
-  100% { border-radius: 46px 64px 52px 58px; }
+    0 22px 48px rgba(120, 102, 74, 0.18),
+    0 6px 16px rgba(120, 102, 74, 0.08);
 }
 
 .hero-bg-wrapper {
@@ -783,12 +775,9 @@ body.is-preload {
 }
 
 .event-pill {
-  background: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(25, 30, 22, 0.45);
   color: #FFFFFF;
   border: 1px solid rgba(255, 255, 255, 0.32);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
   font-size: 0.82rem;
   padding: 6px 13px;
 }
@@ -860,9 +849,7 @@ body.is-preload {
   gap: 8px;
   padding: 18px 24px;
   border-radius: 26px;
-  background: rgba(20, 28, 18, 0.34);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(20, 28, 18, 0.52);
   border: 1px solid rgba(255, 255, 255, 0.28);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
 }

@@ -82,39 +82,40 @@ document.addEventListener('DOMContentLoaded', () => {
   const navLinks = document.querySelectorAll('.nav-links .nav-link');
   const sections = document.querySelectorAll('section[id]');
 
+  let sectionOffsets = [];
+  const cacheSectionOffsets = () => {
+    sectionOffsets = Array.from(sections).map(sec => ({
+      id: sec.getAttribute('id'),
+      top: sec.offsetTop - 140
+    }));
+  };
+  cacheSectionOffsets();
+  window.addEventListener('resize', cacheSectionOffsets, { passive: true });
+
   let scrollTicking = false;
   const handleScroll = () => {
     const scrollY = window.scrollY;
 
     if (header) {
-      if (scrollY > 50) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-      }
+      header.classList.toggle('scrolled', scrollY > 50);
     }
 
     if (backToTopBtn) {
-      if (scrollY > 400) {
-        backToTopBtn.classList.add('visible');
-      } else {
-        backToTopBtn.classList.remove('visible');
-      }
+      backToTopBtn.classList.toggle('visible', scrollY > 400);
     }
 
     if (scrollProgress) {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? Math.min((scrollY / docHeight) * 100, 100) : 0;
-      scrollProgress.style.width = `${progress}%`;
+      const ratio = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
+      scrollProgress.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
 
     let currentSectionId = 'hero';
-    sections.forEach(sec => {
-      const top = sec.offsetTop - 140;
-      if (scrollY >= top) {
-        currentSectionId = sec.getAttribute('id');
+    for (let i = 0; i < sectionOffsets.length; i++) {
+      if (scrollY >= sectionOffsets[i].top) {
+        currentSectionId = sectionOffsets[i].id;
       }
-    });
+    }
     navLinks.forEach(link => {
       link.classList.toggle('active', link.getAttribute('href') === `#${currentSectionId}`);
     });
