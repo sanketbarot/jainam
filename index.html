@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="gu-IN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jay Ambe Decorators — Luxury Wedding & Event Decoration in Ahmedabad</title>
-  <meta name="description" content="Jay Ambe Decorators (જય અંબે ડેકોરેટર્સ) — 20+ Years of Experience in Luxury Wedding, Mandap, Reception, Garba, Sangeet, Birthday & Event Decoration in Ognaj, Ahmedabad. Call: 6358111321">
+  <meta name="description" content="Jay Ambe Decorators — 20+ Years of Experience in Luxury Wedding, Mandap, Reception, Garba, Sangeet, Birthday & Event Decoration in Ognaj, Ahmedabad. Call: 6358111321">
   <meta name="keywords" content="Jay Ambe Decorators, Wedding Decoration Ahmedabad, Mandap Decoration Ognaj, Event Decorator Ahmedabad, Jainam Patel Decorator, Haldi Mehndi Decorator Ahmedabad">
   <meta name="author" content="Jainam Patel — Jay Ambe Decorators">
 
@@ -24,10 +24,55 @@
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme-luxury.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body>
+<body class="is-preload">
+  <!-- Cinematic Launching Preloader (Fluid Light Sweep + Dual Orbit Rings + Sparkle Burst) -->
+  <div class="intro-preloader" id="introPreloader" aria-label="Loading Jay Ambe Decorators">
+    <div class="preloader-light-sweep" aria-hidden="true"></div>
+    <div class="preloader-bg-glow" aria-hidden="true"></div>
+    <div class="preloader-stage">
+      <!-- Dual Concentric Orbit Rings (SVG stroke-dashoffset draw & taper) -->
+      <svg class="preloader-orbit-svg" viewBox="0 0 360 360" aria-hidden="true">
+        <defs>
+          <linearGradient id="orbitGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#4B5B3E" />
+            <stop offset="50%" stop-color="#78866B" />
+            <stop offset="100%" stop-color="#C8963E" />
+          </linearGradient>
+          <linearGradient id="orbitGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#E8C984" />
+            <stop offset="50%" stop-color="#6F7F5E" />
+            <stop offset="100%" stop-color="#38462E" />
+          </linearGradient>
+        </defs>
+        <circle class="orbit-ring orbit-ring-outer" cx="180" cy="180" r="166" fill="none" stroke="url(#orbitGrad1)" stroke-width="2.6" stroke-linecap="round" />
+        <circle class="orbit-ring orbit-ring-inner" cx="180" cy="180" r="154" fill="none" stroke="url(#orbitGrad2)" stroke-width="1.8" stroke-linecap="round" />
+        <circle class="orbit-ring-halo" cx="180" cy="180" r="174" fill="none" stroke="rgba(75, 91, 62, 0.22)" stroke-width="1" stroke-dasharray="5 7" />
+      </svg>
+
+      <!-- Subtle Sparkle Burst on Completion -->
+      <div class="preloader-sparkles" aria-hidden="true">
+        <span class="p-sparkle s1">✦</span>
+        <span class="p-sparkle s2">✦</span>
+        <span class="p-sparkle s3">✦</span>
+        <span class="p-sparkle s4">✦</span>
+      </div>
+
+      <div class="preloader-inner">
+        <div class="preloader-logo-wrap">
+          <img src="assets/images/logo/logo.svg" alt="Jay Ambe Decorators Logo" class="preloader-logo-img">
+        </div>
+        <div class="preloader-brand-text" id="preloaderTitle" aria-label="JAY AMBE DECORATORS"></div>
+        <div class="preloader-divider" aria-hidden="true"></div>
+        <p class="preloader-tagline">We Decorate Your Dreams ✨</p>
+      </div>
+    </div>
+    <button type="button" class="preloader-skip-btn" id="preloaderSkipBtn" aria-label="Skip intro">Skip Intro →</button>
+  </div>
+
   <!-- Scroll Progress Bar -->
   <div class="scroll-progress-bar" id="scrollProgress" aria-hidden="true"></div>
 
@@ -39,7 +84,7 @@
       <!-- Brand Logo -->
       <a href="#hero" class="brand-logo" aria-label="Jay Ambe Decorators Home">
         <div class="logo-icon-box">
-          <i class="fa-solid fa-crown"></i>
+          <img src="assets/images/logo/logo.svg" alt="JA Logo" class="nav-logo-svg">
         </div>
         <div class="brand-text">
           <span class="brand-title">JAY AMBE DECORATORS</span>
@@ -106,64 +151,156 @@
   </aside>
 
   <!-- =========================================================================
-       2. HERO SECTION
+       2. HERO BENTO SECTION (Light Cream Organic UI)
        ========================================================================= -->
   <section class="hero-section" id="hero">
-    <div class="hero-bg-wrapper">
-      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=85" alt="Luxury Wedding Decoration by Jay Ambe Decorators" class="hero-bg-img">
-      <div class="hero-overlay"></div>
-      <div class="hero-particles" id="heroParticles" aria-hidden="true"></div>
-    </div>
-
     <div class="container">
-      <div class="hero-content">
-        <div class="hero-badge hero-anim-item" style="--anim-delay: 0.1s">
-          <i class="fa-solid fa-award"></i> 20+ Years of Excellence
+      <div class="hero-bento-grid">
+        <!-- Main Organic Hero Showcase -->
+        <div class="hero-bento-main">
+          <div class="hero-bg-wrapper">
+            <img src="assets/images/wedding/wedding-02.jpg" alt="Luxury Wedding Decoration by Jay Ambe Decorators" class="hero-bg-img">
+            <div class="hero-overlay"></div>
+            <!-- Luxury Hanging Pendant Lamps -->
+            <div class="hero-pendants" aria-hidden="true">
+              <div class="hero-pendant pendant-left-1">
+                <div class="pendant-cord"></div>
+                <div class="pendant-fixture">
+                  <span class="pendant-cap"></span>
+                  <span class="pendant-shade"></span>
+                  <span class="pendant-bulb"></span>
+                </div>
+                <div class="pendant-beam"></div>
+              </div>
+              <div class="hero-pendant pendant-right-1">
+                <div class="pendant-cord"></div>
+                <div class="pendant-fixture">
+                  <span class="pendant-cap"></span>
+                  <span class="pendant-shade"></span>
+                  <span class="pendant-bulb"></span>
+                </div>
+                <div class="pendant-beam"></div>
+              </div>
+            </div>
+            <div class="hero-particles" id="heroParticles" aria-hidden="true"></div>
+            <div class="floating-petals" id="floatingPetals" aria-hidden="true"></div>
+            <!-- Dreamy Cloud Parting Reveal -->
+            <div class="hero-cloud-curtain" aria-hidden="true">
+              <div class="hero-cloud hero-cloud-left"></div>
+              <div class="hero-cloud hero-cloud-right"></div>
+            </div>
+          </div>
+
+          <div class="hero-content">
+            <div class="hero-badge hero-anim-item" style="--anim-delay: 0.1s">
+              <i class="fa-solid fa-award"></i> 20+ Years of Excellence
+            </div>
+
+            <h1 class="hero-title-main hero-anim-item" style="--anim-delay: 0.25s">
+              JAY AMBE DECORATORS
+            </h1>
+
+            <p class="hero-tagline hero-anim-item" style="--anim-delay: 0.4s">
+              We Decorate Your Dreams ✨
+            </p>
+
+            <p class="hero-description hero-anim-item" style="--anim-delay: 0.55s">
+              20+ Years of Creating Beautiful Celebrations & Memorable Moments. Premium wedding setups, traditional mandap designs, and bespoke event styling.
+            </p>
+
+            <div class="hero-event-pills hero-anim-item" style="--anim-delay: 0.7s">
+              <span class="event-pill">💍 Wedding</span>
+              <span class="event-pill">🏛️ Mandap</span>
+              <span class="event-pill">💐 Reception</span>
+              <span class="event-pill">🎂 Birthday</span>
+              <span class="event-pill">💃 Garba</span>
+              <span class="event-pill">🎶 Sangeet</span>
+            </div>
+
+            <div class="hero-cta-group hero-anim-item" style="--anim-delay: 0.85s">
+              <a href="#gallery" class="btn btn-primary" id="heroExploreBtn">
+                <span>Explore Our Work</span> <span class="btn-icon-circle"><i class="fa-solid fa-arrow-right"></i></span>
+              </a>
+              <a href="https://wa.me/916358111321?text=Hello%20Jay%20Ambe%20Decorators,%20I%20am%20interested%20in%20your%20decoration%20service." target="_blank" rel="noopener" class="btn btn-whatsapp" id="heroWhatsAppBtn">
+                <span class="btn-icon-circle"><i class="fa-brands fa-whatsapp"></i></span> <span>WhatsApp Us</span>
+              </a>
+            </div>
+          </div>
         </div>
 
-        <h1 class="hero-title-main hero-anim-item" style="--anim-delay: 0.25s">
-          JAY AMBE DECORATORS
-        </h1>
+        <!-- Right Bento Column (Organic Widget + Quick Card) -->
+        <div class="hero-bento-side">
+          <div class="hero-bento-blob-card hero-anim-item" style="--anim-delay: 0.45s">
+            <img src="assets/images/mandap/mandap-02.jpg" alt="Mandap Decoration Ahmedabad" class="bento-blob-img">
+            <div class="bento-blob-overlay"></div>
+            <div class="bento-blob-content">
+              <span class="bento-stat-big">1500+</span>
+              <span class="bento-stat-sub"><i class="fa-solid fa-location-dot"></i> Ognaj, Ahmedabad</span>
+            </div>
+          </div>
 
-        <p class="hero-tagline hero-anim-item" style="--anim-delay: 0.4s">
-          We Decorate Your Dreams ✨
-        </p>
-
-        <p class="hero-description hero-anim-item" style="--anim-delay: 0.55s">
-          20+ Years of Creating Beautiful Celebrations & Memorable Moments. Premium wedding setups, traditional mandap designs, and bespoke event styling tailored for your most precious days.
-        </p>
-
-        <div class="hero-event-pills hero-anim-item" style="--anim-delay: 0.7s">
-          <span class="event-pill">💍 Wedding</span>
-          <span class="event-pill">🏛️ Mandap</span>
-          <span class="event-pill">💐 Reception</span>
-          <span class="event-pill">🎂 Birthday</span>
-          <span class="event-pill">💃 Garba</span>
-          <span class="event-pill">🎶 Sangeet</span>
-          <span class="event-pill">🏢 Corporate & More</span>
-        </div>
-
-        <div class="hero-cta-group hero-anim-item" style="--anim-delay: 0.85s">
-          <a href="#gallery" class="btn btn-primary" id="heroExploreBtn">
-            <i class="fa-solid fa-images"></i> Explore Our Work
-          </a>
-          <a href="https://wa.me/916358111321?text=Hello%20Jay%20Ambe%20Decorators,%20I%20am%20interested%20in%20your%20decoration%20service." target="_blank" rel="noopener" class="btn btn-whatsapp" id="heroWhatsAppBtn">
-            <i class="fa-brands fa-whatsapp"></i> WhatsApp Us
-          </a>
+          <div class="hero-bento-info-card hero-anim-item" style="--anim-delay: 0.65s">
+            <div class="bento-info-header">
+              <span>Signature Studio</span>
+              <i class="fa-solid fa-ellipsis"></i>
+            </div>
+            <a href="#speciality" class="bento-info-item">
+              <img src="assets/images/mandap/mandap-02.jpg" alt="Wedding & Mandap" class="bento-thumb">
+              <div class="bento-info-meta">
+                <h4>Wedding & Mandap</h4>
+                <p><i class="fa-regular fa-star"></i> 50+ Custom Themes</p>
+                <p><i class="fa-solid fa-user-tie"></i> Jainam Patel</p>
+              </div>
+              <span class="bento-arrow-circle"><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+            <a href="#enquiry" class="bento-quick-book-btn">
+              <span>Book Free Consultation</span>
+              <span class="bento-arrow-circle"><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+          </div>
         </div>
       </div>
-    </div>
 
-    <a href="#experience" class="hero-scroll-indicator" aria-label="Scroll to experience section">
-      <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
-      <span class="scroll-text">Scroll to Explore</span>
-    </a>
+      <!-- Floating Quick-Event Pill Bar (Bahria Image Style) -->
+      <div class="hero-quick-bar hero-anim-item" style="--anim-delay: 0.95s">
+        <div class="quick-bar-pills">
+          <a href="#gallery" class="quick-bar-pill active" data-quick-filter="wedding"><i class="fa-solid fa-ring"></i> Wedding</a>
+          <a href="#gallery" class="quick-bar-pill" data-quick-filter="mandap"><i class="fa-solid fa-gopuram"></i> Mandap</a>
+          <a href="#gallery" class="quick-bar-pill" data-quick-filter="haldi"><i class="fa-solid fa-spa"></i> Haldi &amp; Mehndi</a>
+          <a href="#gallery" class="quick-bar-pill" data-quick-filter="reception"><i class="fa-solid fa-champagne-glasses"></i> Reception</a>
+          <a href="#gallery" class="quick-bar-pill" data-quick-filter="garba"><i class="fa-solid fa-music"></i> Garba &amp; Sangeet</a>
+        </div>
+        <a href="#enquiry" class="quick-bar-search-btn" aria-label="Book or Enquire Now">
+          <i class="fa-solid fa-calendar-check"></i>
+        </a>
+      </div>
+    </div>
   </section>
+
+  <!-- Kinetic Editorial Marquee Strip -->
+  <div class="luxury-marquee-bar" aria-hidden="true">
+    <div class="marquee-track">
+      <span>✦ Wedding Decoration</span>
+      <span>✦ Mandap Specialists</span>
+      <span>✦ Haldi &amp; Mehndi</span>
+      <span>✦ Grand Receptions</span>
+      <span>✦ Garba &amp; Sangeet</span>
+      <span>✦ Corporate Galas</span>
+      <span>✦ 20+ Years of Excellence</span>
+      <span>✦ Wedding Decoration</span>
+      <span>✦ Mandap Specialists</span>
+      <span>✦ Haldi &amp; Mehndi</span>
+      <span>✦ Grand Receptions</span>
+      <span>✦ Garba &amp; Sangeet</span>
+      <span>✦ Corporate Galas</span>
+      <span>✦ 20+ Years of Excellence</span>
+    </div>
+  </div>
 
   <!-- =========================================================================
        3. EXPERIENCE / TRUST BUILDING SECTION
        ========================================================================= -->
-  <section class="experience-section reveal-on-scroll fade-in-up" id="experience">
+  <section class="experience-section reveal-on-scroll fade-in-up" id="experience" data-watermark="LEGACY">
     <div class="container">
       <div class="experience-grid">
         <div class="experience-card-box">
@@ -211,7 +348,7 @@
   <!-- =========================================================================
        4. OUR SPECIALITY SECTION (Wedding + Mandap Highlight)
        ========================================================================= -->
-  <section class="speciality-section reveal-on-scroll fade-in-up" id="speciality">
+  <section class="speciality-section reveal-on-scroll fade-in-up" id="speciality" data-watermark="SIGNATURE">
     <div class="container">
       <div class="section-header text-center">
         <div class="section-badge">
@@ -227,7 +364,7 @@
         <!-- Speciality Card 1: Wedding Decoration -->
         <div class="speciality-card">
           <div class="speciality-img-wrapper">
-            <img src="https://images.unsplash.com/photo-1545232979-fbf6786c2306?auto=format&fit=crop&w=900&q=80" alt="Wedding Decoration by Jay Ambe Decorators" class="speciality-img">
+            <img src="assets/images/wedding/wedding-01.jpg" alt="Wedding Decoration by Jay Ambe Decorators" class="speciality-img">
             <div class="speciality-badge-tag">⭐ Master Specialty</div>
           </div>
           <div class="speciality-body">
@@ -250,7 +387,7 @@
         <!-- Speciality Card 2: Mandap Decoration -->
         <div class="speciality-card">
           <div class="speciality-img-wrapper">
-            <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80" alt="Mandap Decoration by Jay Ambe Decorators" class="speciality-img">
+            <img src="assets/images/mandap/mandap-01.jpg" alt="Mandap Decoration by Jay Ambe Decorators" class="speciality-img">
             <div class="speciality-badge-tag">🏛️ Signature Designs</div>
           </div>
           <div class="speciality-body">
@@ -276,7 +413,7 @@
   <!-- =========================================================================
        5. SERVICES SECTION (13 Cards Grid)
        ========================================================================= -->
-  <section class="services-section reveal-on-scroll fade-in-up" id="services">
+  <section class="services-section reveal-on-scroll fade-in-up" id="services" data-watermark="CELEBRATE">
     <div class="container">
       <div class="section-header text-center">
         <div class="section-badge">
@@ -399,7 +536,7 @@
   <!-- =========================================================================
        6. GALLERY SECTION & INTERACTIVE LIGHTBOX
        ========================================================================= -->
-  <section class="gallery-section reveal-on-scroll fade-in-up" id="gallery">
+  <section class="gallery-section reveal-on-scroll fade-in-up" id="gallery" data-watermark="PORTFOLIO">
     <div class="container">
       <div class="section-header text-center">
         <div class="section-badge">
@@ -429,7 +566,7 @@
       <div class="gallery-grid" id="galleryGrid">
         <!-- 1. Wedding Royal Stage -->
         <div class="gallery-item" data-category="wedding">
-          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Royal Wedding Stage Decoration" class="gallery-img">
+          <img src="assets/images/wedding/wedding-01.jpg" alt="Royal Wedding Stage Decoration" class="gallery-img">
           <div class="gallery-overlay">
             <span class="gallery-cat-badge">Wedding</span>
             <h4 class="gallery-item-title">Royal Wedding Stage & Floral Backdrop</h4>
@@ -439,7 +576,7 @@
 
         <!-- 2. Traditional Mandap -->
         <div class="gallery-item" data-category="mandap">
-          <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80" alt="Traditional Vedic Mandap Decoration" class="gallery-img">
+          <img src="assets/images/mandap/mandap-01.jpg" alt="Traditional Vedic Mandap Decoration" class="gallery-img">
           <div class="gallery-overlay">
             <span class="gallery-cat-badge">Mandap</span>
             <h4 class="gallery-item-title">Traditional Vedic Floral Mandap</h4>
@@ -449,7 +586,7 @@
 
         <!-- 3. Haldi Yellow Theme -->
         <div class="gallery-item" data-category="haldi">
-          <img src="https://images.unsplash.com/photo-1545232979-fbf6786c2306?auto=format&fit=crop&w=800&q=80" alt="Haldi Marigold Theme Decoration" class="gallery-img">
+          <img src="assets/images/haldi-mehndi/haldi-01.jpg" alt="Haldi Marigold Theme Decoration" class="gallery-img">
           <div class="gallery-overlay">
             <span class="gallery-cat-badge">Haldi & Mehndi</span>
             <h4 class="gallery-item-title">Vibrant Marigold Haldi Pavilion</h4>
@@ -459,7 +596,7 @@
 
         <!-- 4. Grand Reception Stage -->
         <div class="gallery-item" data-category="reception">
-          <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80" alt="Luxury Reception Lighting & Stage" class="gallery-img">
+          <img src="assets/images/reception/reception-01.jpg" alt="Luxury Reception Lighting & Stage" class="gallery-img">
           <div class="gallery-overlay">
             <span class="gallery-cat-badge">Reception</span>
             <h4 class="gallery-item-title">Grand Gala Reception Stage</h4>
@@ -469,7 +606,7 @@
 
         <!-- 5. Mandap Modern Dome -->
         <div class="gallery-item" data-category="mandap">
-          <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80" alt="Modern Floral Dome Mandap" class="gallery-img">
+          <img src="assets/images/mandap/mandap-02.jpg" alt="Modern Floral Dome Mandap" class="gallery-img">
           <div class="gallery-overlay">
             <span class="gallery-cat-badge">Mandap</span>
             <h4 class="gallery-item-title">Contemporary Rose Dome Mandap</h4>
@@ -479,7 +616,7 @@
 
         <!-- 6. Garba Night Theme -->
         <div class="gallery-item" data-category="garba">
-          <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=800&q=80" alt="Colorful Garba Night Decoration" class="gallery-img">
+          <img src="assets/images/garba/garba-01.jpg" alt="Colorful Garba Night Decoration" class="gallery-img">
           <div class="gallery-overlay">
             <span class="gallery-cat-badge">Garba</span>
             <h4 class="gallery-item-title">Traditional Navratri Garba Theme</h4>
@@ -489,7 +626,7 @@
 
         <!-- 7. Sangeet Musical Stage -->
         <div class="gallery-item" data-category="sangeet">
-          <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80" alt="Sangeet Night Lighting & Stage" class="gallery-img">
+          <img src="assets/images/sangeet/sangeet-01.jpg" alt="Sangeet Night Lighting & Stage" class="gallery-img">
           <div class="gallery-overlay">
             <span class="gallery-cat-badge">Sangeet</span>
             <h4 class="gallery-item-title">Electrifying Sangeet Musical Stage</h4>
@@ -499,7 +636,7 @@
 
         <!-- 8. Birthday Milestone Party -->
         <div class="gallery-item" data-category="birthday">
-          <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80" alt="Luxury Birthday Balloon Backdrop" class="gallery-img">
+          <img src="assets/images/birthday/birthday-01.jpg" alt="Luxury Birthday Balloon Backdrop" class="gallery-img">
           <div class="gallery-overlay">
             <span class="gallery-cat-badge">Birthday</span>
             <h4 class="gallery-item-title">Pastel Balloon Arch & Neon Setup</h4>
@@ -509,7 +646,7 @@
 
         <!-- 9. Engagement Ring Arch -->
         <div class="gallery-item" data-category="engagement">
-          <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80" alt="Engagement Ceremony Floral Ring Arch" class="gallery-img">
+          <img src="assets/images/engagement/engagement-01.jpg" alt="Engagement Ceremony Floral Ring Arch" class="gallery-img">
           <div class="gallery-overlay">
             <span class="gallery-cat-badge">Engagement</span>
             <h4 class="gallery-item-title">Romantic Floral Ring Arch Backdrop</h4>
@@ -519,7 +656,7 @@
 
         <!-- 10. Corporate Gala Event -->
         <div class="gallery-item" data-category="corporate">
-          <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80" alt="Corporate Conference & Gala Decor" class="gallery-img">
+          <img src="assets/images/corporate/corporate-01.jpg" alt="Corporate Conference & Gala Decor" class="gallery-img">
           <div class="gallery-overlay">
             <span class="gallery-cat-badge">Corporate</span>
             <h4 class="gallery-item-title">Executive Gala Dinner & Stage</h4>
@@ -529,7 +666,7 @@
 
         <!-- 11. Wedding Pathway Entrance -->
         <div class="gallery-item" data-category="wedding">
-          <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=800&q=80" alt="Grand Wedding Entrance Tunnel" class="gallery-img">
+          <img src="assets/images/wedding/wedding-02.jpg" alt="Grand Wedding Entrance Tunnel" class="gallery-img">
           <div class="gallery-overlay">
             <span class="gallery-cat-badge">Wedding</span>
             <h4 class="gallery-item-title">Illuminated Grand Entry Pathway</h4>
@@ -539,7 +676,7 @@
 
         <!-- 12. Mehndi Jhula Decor -->
         <div class="gallery-item" data-category="haldi">
-          <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=800&q=80" alt="Floral Mehndi Swing Setup" class="gallery-img">
+          <img src="assets/images/haldi-mehndi/mehndi-01.jpg" alt="Floral Mehndi Swing Setup" class="gallery-img">
           <div class="gallery-overlay">
             <span class="gallery-cat-badge">Haldi & Mehndi</span>
             <h4 class="gallery-item-title">Floral Swing & Bohemian Mehndi Corner</h4>
@@ -568,7 +705,7 @@
   <!-- =========================================================================
        7. WHY CHOOSE US
        ========================================================================= -->
-  <section class="why-us-section reveal-on-scroll fade-in-up" id="why-us">
+  <section class="why-us-section reveal-on-scroll fade-in-up" id="why-us" data-watermark="EXCELLENCE">
     <div class="container">
       <div class="section-header text-center">
         <div class="section-badge">
@@ -686,7 +823,7 @@
   <!-- =========================================================================
        9. TESTIMONIALS SECTION
        ========================================================================= -->
-  <section class="testimonials-section reveal-on-scroll fade-in-up" id="testimonials">
+  <section class="testimonials-section reveal-on-scroll fade-in-up" id="testimonials" data-watermark="REVIEWS">
     <div class="container">
       <div class="section-header text-center">
         <div class="section-badge">
@@ -696,9 +833,17 @@
         <p class="section-subtitle">
           Real experiences and words of appreciation from families we have had the honor to serve.
         </p>
+        <div class="testimonial-nav-arrows">
+          <button type="button" class="testi-arrow-btn" id="testiPrevBtn" aria-label="Previous reviews">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <button type="button" class="testi-arrow-btn" id="testiNextBtn" aria-label="Next reviews">
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
       </div>
 
-      <div class="testimonials-grid">
+      <div class="testimonials-grid" id="testimonialsTrack">
         <!-- Review 1 -->
         <div class="testimonial-card">
           <div class="stars-rating">
@@ -785,20 +930,20 @@
           <!-- Full Name -->
           <div class="form-group">
             <label for="fullName" class="form-label">Full Name <span class="required">*</span></label>
-            <input type="text" id="fullName" class="form-control" placeholder="તમારું પૂરું નામ" required>
+            <input type="text" id="fullName" class="form-control" placeholder="Enter your full name" required>
           </div>
 
           <!-- Mobile Number -->
           <div class="form-group">
             <label for="phoneNum" class="form-label">Mobile Number <span class="required">*</span></label>
-            <input type="tel" id="phoneNum" class="form-control" placeholder="મોબાઈલ નંબર (e.g. 9876543210)" pattern="[0-9]{10}" required>
+            <input type="tel" id="phoneNum" class="form-control" placeholder="Enter 10-digit mobile number (e.g. 9876543210)" pattern="[0-9]{10}" required>
           </div>
 
           <!-- Event Type -->
           <div class="form-group">
             <label for="eventType" class="form-label">Event Type <span class="required">*</span></label>
             <select id="eventType" class="form-control" required>
-              <option value="" disabled selected>ઇવેન્ટ સિલેક્ટ કરો [ Select Event ]</option>
+              <option value="" disabled selected>Select Event Type</option>
               <option value="Wedding Decoration">💍 Wedding Decoration</option>
               <option value="Mandap Decoration">🏛️ Mandap Decoration</option>
               <option value="Birthday Decoration">🎂 Birthday Decoration</option>
@@ -824,13 +969,13 @@
           <!-- Venue / Location -->
           <div class="form-group full-width">
             <label for="venueLocation" class="form-label">Venue / Location</label>
-            <input type="text" id="venueLocation" class="form-control" placeholder="સ્થળ / સરનામું (e.g. Party Plot / Hall in Ahmedabad)">
+            <input type="text" id="venueLocation" class="form-control" placeholder="Enter venue or address (e.g. Party Plot / Hall in Ahmedabad)">
           </div>
 
           <!-- Decoration Requirement -->
           <div class="form-group full-width">
             <label for="userMessage" class="form-label">Decoration Requirement / Details</label>
-            <textarea id="userMessage" class="form-control" rows="3" placeholder="તમારી ડેકોરેશનની પસંદગી, થીમ અથવા ખાસ રિક્વાયરમેન્ટ લખો..."></textarea>
+            <textarea id="userMessage" class="form-control" rows="3" placeholder="Describe your preferred decoration style, theme, or special requirements..."></textarea>
           </div>
 
           <!-- Submit Button -->

@@ -1,10 +1,67 @@
 /**
  * Jay Ambe Decorators — Interactive JavaScript
- * Includes: Sticky Navbar, Mobile Drawer, Gallery Filtering, Lightbox with Next/Prev,
- * WhatsApp Enquiry Generator, and Scroll Reveal Animations.
+ * Includes: Mozar-style Launching Preloader, Sticky Navbar & Scrollspy,
+ * Mobile Drawer, Gallery Filtering, Lightbox with Next/Prev,
+ * WhatsApp Enquiry Generator, 3D Tilt, Petals, Echo Headings & Carousel.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // --- 0. Launching Preloader (Light Sweep + Logo + 1-by-1 Text + Orbit Rings) ---
+  const introPreloader = document.getElementById('introPreloader');
+  const preloaderTitle = document.getElementById('preloaderTitle');
+  const preloaderSkipBtn = document.getElementById('preloaderSkipBtn');
+
+  const finishPreloader = () => {
+    if (!introPreloader || introPreloader.classList.contains('is-done')) return;
+    introPreloader.classList.add('is-done');
+    document.body.classList.remove('is-preload');
+    document.body.classList.add('site-ready');
+    setTimeout(() => {
+      introPreloader.style.display = 'none';
+    }, 1000);
+  };
+
+  if (introPreloader && preloaderTitle) {
+    if (prefersReducedMotion) {
+      finishPreloader();
+    } else {
+      const brandWords = ['JAY', 'AMBE', 'DECORATORS'];
+      let charIndex = 0;
+      const baseDelay = 0.65;
+      const stepDelay = 0.065;
+
+      brandWords.forEach((word) => {
+        const wordSpan = document.createElement('span');
+        wordSpan.className = 'preloader-word';
+
+        Array.from(word).forEach((char) => {
+          const charSpan = document.createElement('span');
+          charSpan.className = 'preloader-char';
+          charSpan.textContent = char;
+          charSpan.style.setProperty('--char-delay', `${(baseDelay + charIndex * stepDelay).toFixed(3)}s`);
+          wordSpan.appendChild(charSpan);
+          charIndex++;
+        });
+
+        preloaderTitle.appendChild(wordSpan);
+      });
+
+      const preloaderTimer = setTimeout(finishPreloader, 3550);
+
+      if (preloaderSkipBtn) {
+        preloaderSkipBtn.addEventListener('click', () => {
+          clearTimeout(preloaderTimer);
+          finishPreloader();
+        });
+      }
+    }
+  } else {
+    document.body.classList.remove('is-preload');
+    document.body.classList.add('site-ready');
+  }
+
   // --- 1. Sticky Navbar, Scroll Progress Bar, Scrollspy & Back to Top ---
   const header = document.getElementById('siteHeader');
   const backToTopBtn = document.getElementById('backToTop');
@@ -16,10 +73,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const handleScroll = () => {
     const scrollY = window.scrollY;
 
-    if (scrollY > 50) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
+    if (header) {
+      if (scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
     }
 
     if (backToTopBtn) {
@@ -30,14 +89,12 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Update top scroll progress bar
     if (scrollProgress) {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const progress = docHeight > 0 ? Math.min((scrollY / docHeight) * 100, 100) : 0;
       scrollProgress.style.width = `${progress}%`;
     }
 
-    // Scrollspy for active nav link
     let currentSectionId = 'hero';
     sections.forEach(sec => {
       const top = sec.offsetTop - 140;
@@ -118,9 +175,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (activeFilter === 'all' || itemCategory === activeFilter || itemCategory.includes(activeFilter)) {
           item.style.display = 'block';
           item.classList.remove('hidden');
-          // Trigger staggered pop-in animation
           item.style.animationDelay = `${Math.min(visibleIdx * 0.04, 0.35)}s`;
-          void item.offsetWidth; // Force reflow for re-triggering animation
+          void item.offsetWidth;
           item.classList.add('is-filtering-in');
           visibleIdx++;
         } else {
@@ -207,9 +263,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Keyboard navigation for Lightbox
   document.addEventListener('keydown', (e) => {
-    if (!lightboxModal.classList.contains('active')) return;
+    if (!lightboxModal || !lightboxModal.classList.contains('active')) return;
     if (e.key === 'Escape') closeLightbox();
     if (e.key === 'ArrowRight') showNextImage();
     if (e.key === 'ArrowLeft') showPrevImage();
@@ -217,7 +272,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- 5. WhatsApp Enquiry Form Handler ---
   const enquiryForm = document.getElementById('enquiryForm');
-  const targetWhatsAppNumber = '916358111321'; // Jainam Patel (6358111321)
+  const targetWhatsAppNumber = '916358111321';
 
   if (enquiryForm) {
     enquiryForm.addEventListener('submit', (e) => {
@@ -231,11 +286,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const userMessage = document.getElementById('userMessage').value.trim() || 'Interested in complete decoration package';
 
       if (!fullName || !phoneNum || !eventType) {
-        alert('કૃપા કરીને તમારું નામ, મોબાઈલ નંબર અને ઇવેન્ટ સિલેક્ટ કરો.');
+        alert('Please enter your full name, mobile number, and select an event type.');
         return;
       }
 
-      // Format clean message for WhatsApp
       let msg = `🌸 *New Decoration Enquiry — Jay Ambe Decorators*\n\n`;
       msg += `👤 *Client Name:* ${fullName}\n`;
       msg += `📞 *Phone Number:* ${phoneNum}\n`;
@@ -248,13 +302,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const encodedMsg = encodeURIComponent(msg);
       const whatsappUrl = `https://wa.me/${targetWhatsAppNumber}?text=${encodedMsg}`;
 
-      // Open WhatsApp in new tab
       window.open(whatsappUrl, '_blank');
     });
   }
 
   // --- 6. Hero Ambient Golden Particles ---
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const heroParticles = document.getElementById('heroParticles');
   if (heroParticles && !prefersReducedMotion) {
     const particleCount = window.innerWidth < 768 ? 12 : 22;
@@ -270,6 +322,28 @@ document.addEventListener('DOMContentLoaded', () => {
       p.style.setProperty('--p-drift', `${((Math.random() - 0.5) * 80).toFixed(0)}px`);
       p.style.setProperty('--p-opacity', (Math.random() * 0.45 + 0.35).toFixed(2));
       heroParticles.appendChild(p);
+    }
+  }
+
+  // --- 6b. Depth-of-Field Floating Floral Petals ---
+  const floatingPetals = document.getElementById('floatingPetals');
+  if (floatingPetals && !prefersReducedMotion) {
+    const petalCount = window.innerWidth < 768 ? 7 : 12;
+    for (let i = 0; i < petalCount; i++) {
+      const petal = document.createElement('span');
+      petal.className = 'floating-petal';
+      const isForeground = i % 3 === 0;
+      const w = isForeground ? (Math.random() * 10 + 16) : (Math.random() * 8 + 8);
+      const h = w * 0.65;
+      petal.style.width = `${w.toFixed(1)}px`;
+      petal.style.height = `${h.toFixed(1)}px`;
+      petal.style.left = `${(Math.random() * 96 + 2).toFixed(1)}%`;
+      petal.style.setProperty('--petal-dur', `${(Math.random() * 6 + 9).toFixed(1)}s`);
+      petal.style.setProperty('--petal-delay', `${(Math.random() * 7).toFixed(1)}s`);
+      petal.style.setProperty('--petal-sway', `${((Math.random() - 0.5) * 120).toFixed(0)}px`);
+      petal.style.setProperty('--petal-blur', isForeground ? '2px' : '0.4px');
+      petal.style.setProperty('--petal-opacity', isForeground ? '0.65' : '0.82');
+      floatingPetals.appendChild(petal);
     }
   }
 
@@ -291,7 +365,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const step = (now) => {
       const elapsed = now - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      // Ease-out cubic
       const eased = 1 - Math.pow(1 - progress, 3);
       const current = Math.round(eased * target);
       el.textContent = `${current}${suffix}`;
@@ -304,7 +377,13 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(step);
   };
 
-  // --- 8. Scroll Reveal & Staggered Card Animations ---
+  // --- 8. Scroll Reveal, Staggered Cards & Stacked Echo Headings ---
+  document.querySelectorAll('.section-header .section-title').forEach(title => {
+    if (!title.hasAttribute('data-echo')) {
+      title.setAttribute('data-echo', title.textContent.trim());
+    }
+  });
+
   const registerStaggerGroup = (selector, extraClass = '', stepDelay = 0.07, maxDelay = 0.5) => {
     const items = document.querySelectorAll(selector);
     items.forEach((el, idx) => {
@@ -360,4 +439,57 @@ document.addEventListener('DOMContentLoaded', () => {
     revealElements.forEach(el => el.classList.add('active', 'is-visible'));
     countUpElements.forEach(el => animateCounter(el));
   }
+
+  // --- 9. Subtle 3D Perspective Tilt on Featured Cards (Desktop Only) ---
+  if (!prefersReducedMotion && window.matchMedia('(hover: hover)').matches) {
+    const tiltCards = document.querySelectorAll('.hero-bento-blob-card, .speciality-card, .experience-card-box');
+    tiltCards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  // --- 10. Testimonial Carousel Arrows ---
+  const testimonialsTrack = document.getElementById('testimonialsTrack');
+  const testiPrevBtn = document.getElementById('testiPrevBtn');
+  const testiNextBtn = document.getElementById('testiNextBtn');
+  if (testimonialsTrack && testiPrevBtn && testiNextBtn) {
+    const rotateTestimonials = (direction) => {
+      const cards = Array.from(testimonialsTrack.querySelectorAll('.testimonial-card'));
+      if (cards.length < 2) return;
+      if (direction === 'next') {
+        testimonialsTrack.appendChild(cards[0]);
+      } else {
+        testimonialsTrack.insertBefore(cards[cards.length - 1], cards[0]);
+      }
+      testimonialsTrack.querySelectorAll('.testimonial-card').forEach((card, idx) => {
+        card.style.animation = 'none';
+        void card.offsetWidth;
+        card.style.animation = `galleryPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) ${idx * 0.06}s both`;
+      });
+    };
+    testiNextBtn.addEventListener('click', () => rotateTestimonials('next'));
+    testiPrevBtn.addEventListener('click', () => rotateTestimonials('prev'));
+  }
+
+  // --- 11. Hero Quick-Event Pill Bar -> Auto-Filter Gallery ---
+  const quickBarPills = document.querySelectorAll('.quick-bar-pill[data-quick-filter]');
+  quickBarPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      quickBarPills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      const targetFilter = pill.getAttribute('data-quick-filter');
+      const matchingFilterBtn = document.querySelector(`.filter-btn[data-filter="${targetFilter}"]`);
+      if (matchingFilterBtn) {
+        matchingFilterBtn.click();
+      }
+    });
+  });
 });

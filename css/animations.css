@@ -1,7 +1,13 @@
 /* ==========================================================================
-   JAY AMBE DECORATORS — Luxury Motion & Animation System
-   Smooth, GPU-accelerated animations with reduced-motion support
+   JAY AMBE DECORATORS — Modern CSS Powerhouse Motion System
+   @property, Scroll-Driven Timelines, 3D Depth, Clip-Path & Spring Physics
    ========================================================================== */
+
+@property --glow-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
 
 /* 1. Scroll Progress Bar */
 .scroll-progress-bar {
@@ -10,17 +16,20 @@
   left: 0;
   height: 3px;
   width: 0%;
-  background: linear-gradient(90deg, #A37C32 0%, #DFBE77 50%, #FFF0C2 100%);
-  box-shadow: 0 0 10px rgba(223, 190, 119, 0.7);
+  background: linear-gradient(90deg, #4B5B3E 0%, #718161 50%, #B58C45 100%);
+  box-shadow: 0 0 10px rgba(75, 91, 62, 0.45);
   z-index: 9999;
   transition: width 0.08s linear;
   pointer-events: none;
 }
 
-/* 2. Hero Entrance Choreography */
+/* 2. Hero Entrance Choreography (plays when preloader finishes & body.site-ready is set) */
 .hero-anim-item {
   opacity: 0;
   transform: translateY(28px);
+}
+
+body.site-ready .hero-anim-item {
   animation: heroStaggerIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   animation-delay: var(--anim-delay, 0s);
 }
@@ -48,6 +57,9 @@
   background-size: 220% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+body.site-ready .hero-title-main {
   animation: heroStaggerIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards,
              titleGoldShimmer 7s ease-in-out 1.2s infinite;
   animation-delay: var(--anim-delay, 0.25s), 1.2s;
@@ -409,7 +421,273 @@
   box-shadow: 0 8px 22px rgba(197, 160, 89, 0.35);
 }
 
-/* 15. Respect Reduced Motion */
+/* 15. Giant Editorial Watermark Typography + Scroll-Driven Parallax */
+section[data-watermark] {
+  position: relative;
+  overflow: hidden;
+}
+
+section[data-watermark] > .container {
+  position: relative;
+  z-index: 2;
+}
+
+section[data-watermark]::after {
+  content: attr(data-watermark);
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-subheading);
+  font-size: clamp(4.5rem, 15vw, 12.5rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(29, 92, 122, 0.042);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+
+@supports (animation-timeline: view()) {
+  section[data-watermark]::after {
+    animation: watermarkParallax linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+
+  @keyframes watermarkParallax {
+    0% { transform: translateX(-58%) translateY(20px); }
+    100% { transform: translateX(-42%) translateY(-25px); }
+  }
+}
+
+/* 16. Kinetic Editorial Marquee Strip */
+.luxury-marquee-bar {
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(90deg, #EFE9DC 0%, #FCF9F4 50%, #EFE9DC 100%);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 6px 20px rgba(132, 114, 84, 0.07);
+  padding: 14px 0;
+  position: relative;
+  z-index: 5;
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.luxury-marquee-bar:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-track span {
+  font-family: var(--font-subheading);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: var(--teal-primary, #1D5C7A);
+  white-space: nowrap;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* 17. Floating Depth-of-Field Floral Petals (3D Parallax Layers) */
+.floating-petals {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.floating-petal {
+  position: absolute;
+  top: -10%;
+  border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+  background: linear-gradient(135deg, rgba(255, 224, 152, 0.9), rgba(224, 142, 69, 0.85));
+  box-shadow: 0 6px 14px rgba(132, 92, 42, 0.25);
+  opacity: 0;
+  animation: petalDrift var(--petal-dur, 11s) linear infinite;
+  animation-delay: var(--petal-delay, 0s);
+  filter: blur(var(--petal-blur, 0px));
+}
+
+@keyframes petalDrift {
+  0% {
+    transform: translateY(0) translateX(0) rotate3d(1, 1, 0.5, 0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--petal-opacity, 0.75);
+  }
+  85% {
+    opacity: var(--petal-opacity, 0.65);
+  }
+  100% {
+    transform: translateY(115vh) translateX(var(--petal-sway, 60px)) rotate3d(1, 1, 0.5, 320deg);
+    opacity: 0;
+  }
+}
+
+/* 18. Clip-Path Curtain Image Reveals */
+.speciality-card .speciality-img-wrapper,
+.gallery-item .gallery-img {
+  clip-path: inset(0 0 14% 0 round 22px);
+  transition: clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.45s ease;
+}
+
+.speciality-card.is-visible .speciality-img-wrapper,
+.gallery-item.is-visible .gallery-img {
+  clip-path: inset(0 0 0 0 round 22px);
+}
+
+/* 19. Dreamy Cloud Parting Reveal (Edem Space Style) */
+.hero-cloud-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-cloud {
+  position: absolute;
+  top: -15%;
+  width: 72%;
+  height: 130%;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 253, 249, 0.96) 0%, rgba(246, 242, 234, 0.85) 45%, transparent 72%);
+  filter: blur(28px);
+  opacity: 0.95;
+  transition: transform 1.65s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 1.4s ease;
+}
+
+.hero-cloud-left {
+  left: -12%;
+}
+
+.hero-cloud-right {
+  right: -12%;
+}
+
+body.site-ready .hero-cloud-left {
+  transform: translateX(-115%) scale(1.1);
+  opacity: 0;
+}
+
+body.site-ready .hero-cloud-right {
+  transform: translateX(115%) scale(1.1);
+  opacity: 0;
+}
+
+/* 20. Stacked Echo Kinetic Heading Reveal (Edem Space Style) */
+.section-title[data-echo] {
+  position: relative;
+  display: block;
+}
+
+.section-title[data-echo]::before,
+.section-title[data-echo]::after {
+  content: attr(data-echo);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(75, 91, 62, 0.24);
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.85s ease;
+}
+
+.section-title[data-echo]::before {
+  transform: translateY(-28px);
+  opacity: 0.7;
+}
+
+.section-title[data-echo]::after {
+  transform: translateY(-14px);
+  opacity: 0.45;
+}
+
+.section-header.is-visible .section-title[data-echo]::before,
+.section-header.is-visible .section-title[data-echo]::after {
+  transform: translateY(0);
+  opacity: 0;
+}
+
+/* 21. Golden Radial Spotlight Aura on Service Icon Hover */
+.service-icon-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.service-icon-wrap::after {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 201, 132, 0.55) 0%, rgba(200, 150, 62, 0.18) 45%, transparent 72%);
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.service-card:hover .service-icon-wrap::after {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+/* 22. Testimonial Carousel Arrows */
+.testimonial-nav-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.testi-arrow-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--color-card, #FCF9F4);
+  border: 2px solid rgba(255, 255, 255, 0.94);
+  box-shadow: 0 8px 20px rgba(132, 114, 84, 0.12);
+  color: var(--teal-primary, #1D5C7A);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background 0.25s ease,
+              color 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.testi-arrow-btn:hover {
+  background: var(--teal-gradient, linear-gradient(135deg, #2B7394, #14445B));
+  color: #FFFFFF;
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 10px 24px rgba(29, 92, 122, 0.28);
+}
+
+/* 23. Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
