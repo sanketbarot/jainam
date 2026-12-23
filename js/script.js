@@ -120,9 +120,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
 
+  const heartSection = document.getElementById('heartShowcase');
+  const heartZoomWrapper = document.getElementById('heartZoomWrapper');
+  const heartOutlinePath = document.getElementById('heartOutlinePath');
+  const heartOverlayCopy = document.getElementById('heartOverlayCopy');
+  const heartChapterPills = document.querySelectorAll('#heartChapterBar .chapter-pill');
+
   let sectionOffsets = [];
   let heroMaxScroll = 0;
   let heroEndScroll = 0;
+  let heartTop = 0;
+  let heartScrollSpan = 1;
 
   const cacheSectionOffsets = () => {
     sectionOffsets = Array.from(sections).map(sec => ({
@@ -132,6 +140,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (heroSection) {
       heroMaxScroll = Math.max(heroSection.offsetHeight - window.innerHeight, 1);
       heroEndScroll = heroSection.offsetTop + heroMaxScroll;
+    }
+    if (heartSection) {
+      heartTop = heartSection.offsetTop - window.innerHeight * 0.35;
+      heartScrollSpan = Math.max(heartSection.offsetHeight - window.innerHeight * 0.55, 1);
     }
   };
   cacheSectionOffsets();
@@ -245,16 +257,31 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Subtle scroll-linked parallax on speciality & highlight images further down the page
+    // Scroll-Time Dynamic Zoom-In / Zoom-Out & Parallax on Photos + Depth Pop on Cards
     if (!prefersReducedMotion) {
-      const parallaxImgs = document.querySelectorAll('.bento-blob-img, .speciality-img');
       const vh = window.innerHeight;
-      parallaxImgs.forEach(img => {
+      const halfVh = vh * 0.5;
+
+      const zoomImgs = document.querySelectorAll('.bento-blob-img, .speciality-img, .gallery-img');
+      zoomImgs.forEach(img => {
         const r = img.getBoundingClientRect();
-        if (r.bottom > -120 && r.top < vh + 120) {
-          const progress = (r.top + r.height * 0.5 - vh * 0.5) / vh;
-          const shiftY = Math.max(-14, Math.min(14, progress * -20));
-          img.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0) scale(1.06)`;
+        if (r.bottom > -80 && r.top < vh + 80) {
+          const centerOffset = (r.top + r.height * 0.5 - halfVh) / halfVh; // -1 (top) .. 0 (center) .. +1 (bottom)
+          const clamped = Math.max(-1, Math.min(1, centerOffset));
+          const zoom = 1.15 - Math.abs(clamped) * 0.14; // Zooms IN to 1.15x at center, OUT to 1.01x at edges
+          const shiftY = clamped * -14;
+          img.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0) scale(${zoom.toFixed(4)})`;
+        }
+      });
+
+      const depthCards = document.querySelectorAll('.service-card, .testimonial-card');
+      depthCards.forEach(card => {
+        if (card.matches(':hover')) return;
+        const r = card.getBoundingClientRect();
+        if (r.bottom > -40 && r.top < vh + 40 && card.classList.contains('is-visible')) {
+          const centerOffset = Math.abs((r.top + r.height * 0.5 - halfVh) / halfVh);
+          const cardScale = 1.02 - Math.min(centerOffset, 1) * 0.05; // 1.02x at center -> 0.97x at edges
+          card.style.transform = `scale(${cardScale.toFixed(4)}) translateZ(0)`;
         }
       });
     }
@@ -285,6 +312,52 @@ document.addEventListener('DOMContentLoaded', () => {
     navLinks.forEach(link => {
       link.classList.toggle('active', link.getAttribute('href') === `#${currentSectionId}`);
     });
+
+    // Phibonacci-Style Scroll-Scrubbed Deep-Zoom Heart Showcase
+    if (heartSection && heartZoomWrapper && !prefersReducedMotion) {
+      const hp = clamp01((scrollY - heartTop) / heartScrollSpan);
+
+      // Phase 1 (0 -> 0.42): 0.55 -> 1.12 | Phase 2 (0.42 -> 1.0): zoom deep inside 1.12 -> 3.65
+      let hScale;
+      if (hp <= 0.42) {
+        const t1 = hp / 0.42;
+        hScale = 0.55 + t1 * 0.57;
+      } else {
+        const t2 = (hp - 0.42) / 0.58;
+        const easeIn = t2 * t2 * (3 - 2 * t2);
+        hScale = 1.12 + easeIn * 2.55;
+      }
+      heartZoomWrapper.style.transform = `scale(${hScale.toFixed(4)}) translateZ(0)`;
+
+      if (heartOutlinePath) {
+        const drawP = Math.min(hp * 2.4, 1);
+        heartOutlinePath.style.strokeDashoffset = `${(290 * (1 - drawP)).toFixed(1)}`;
+        const outlineFade = hp > 0.45 ? 1 - clamp01((hp - 0.45) / 0.25) : 1;
+        heartOutlinePath.style.opacity = outlineFade.toFixed(3);
+      }
+
+      if (heartOverlayCopy) {
+        const fadeInP = clamp01((hp - 0.1) / 0.26);
+        const fadeOutP = hp > 0.72 ? 1 - clamp01((hp - 0.72) / 0.24) : 1;
+        const copyOpacity = fadeInP * fadeOutP;
+        const copyY = (1 - fadeInP) * 24 - (hp > 0.72 ? (hp - 0.72) * 40 : 0);
+        const copyScale = 1 + Math.max(hp - 0.45, 0) * 0.22;
+        heartOverlayCopy.style.opacity = copyOpacity.toFixed(3);
+        heartOverlayCopy.style.transform = `translateY(${copyY.toFixed(1)}px) scale(${copyScale.toFixed(3)})`;
+      }
+
+      if (heartChapterPills.length) {
+        const activeStep = hp < 0.35 ? 0 : hp < 0.72 ? 1 : 2;
+        heartChapterPills.forEach((pill, idx) => {
+          pill.classList.toggle('active', idx === activeStep);
+        });
+      }
+    } else if (heartZoomWrapper && heartOverlayCopy && prefersReducedMotion) {
+      heartZoomWrapper.style.transform = 'scale(1)';
+      if (heartOutlinePath) heartOutlinePath.style.strokeDashoffset = '0';
+      heartOverlayCopy.style.opacity = '1';
+      heartOverlayCopy.style.transform = 'translateY(0)';
+    }
 
     scrollTicking = false;
   };
@@ -672,4 +745,53 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // --- 12. Magnetic Cursor Halo & Magnetic CTA Buttons (Desktop Only) ---
+  const cursorHalo = document.getElementById('cursorHalo');
+  if (!prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    if (cursorHalo) {
+      let mx = -100, my = -100, cx = -100, cy = -100;
+      let haloActive = false;
+
+      document.addEventListener('mousemove', (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        if (!haloActive) {
+          haloActive = true;
+          cursorHalo.classList.add('is-active');
+        }
+      }, { passive: true });
+
+      document.addEventListener('mouseleave', () => {
+        haloActive = false;
+        cursorHalo.classList.remove('is-active');
+      });
+
+      const tickHalo = () => {
+        cx += (mx - cx) * 0.16;
+        cy += (my - cy) * 0.16;
+        const offset = cursorHalo.classList.contains('is-hovering') ? 28 : 17;
+        cursorHalo.style.transform = `translate3d(${(cx - offset).toFixed(1)}px, ${(cy - offset).toFixed(1)}px, 0)`;
+        requestAnimationFrame(tickHalo);
+      };
+      requestAnimationFrame(tickHalo);
+
+      document.querySelectorAll('a, button, .gallery-item, .service-card, .speciality-card').forEach(el => {
+        el.addEventListener('mouseenter', () => cursorHalo.classList.add('is-hovering'));
+        el.addEventListener('mouseleave', () => cursorHalo.classList.remove('is-hovering'));
+      });
+    }
+
+    document.querySelectorAll('.btn-primary, .quick-bar-search-btn, .testi-arrow-btn').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
+        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  }
 });

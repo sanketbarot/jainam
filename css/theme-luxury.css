@@ -718,7 +718,7 @@ body.is-preload {
   -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: none;
-  transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, height 0.35s ease;
+  transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .navbar {
@@ -730,11 +730,16 @@ body.is-preload {
 }
 
 .site-header.scrolled {
-  background: rgba(252, 249, 244, 0.95);
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1180px, calc(100% - 32px));
+  border-radius: 9999px;
+  background: rgba(252, 249, 244, 0.94);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(75, 91, 62, 0.14);
-  box-shadow: 0 10px 30px rgba(132, 114, 84, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 16px 40px rgba(56, 70, 46, 0.14);
 }
 
 .brand-title {
@@ -1127,11 +1132,20 @@ body.is-preload {
 }
 
 .hero-badge {
-  background: rgba(255, 253, 249, 0.92);
+  background: rgba(255, 253, 249, 0.94);
   color: var(--teal-dark);
   border: 1px solid #FFFFFF;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
   margin-bottom: 20px;
+}
+
+.live-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #25D366;
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.25);
+  animation: dotPulse 1.6s ease-in-out infinite;
 }
 
 .hero-tagline {
@@ -1657,6 +1671,16 @@ body.site-ready .hero-scroll-hint {
 
 .gallery-item:nth-child(3n+1) {
   border-radius: 28px 42px 26px 34px;
+}
+
+@media screen and (min-width: 1025px) {
+  .gallery-grid {
+    grid-auto-flow: dense;
+  }
+  .gallery-item:nth-child(1),
+  .gallery-item:nth-child(7) {
+    grid-column: span 2;
+  }
 }
 
 .gallery-item:hover {

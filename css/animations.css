@@ -672,7 +672,209 @@ body.site-ready .hero-cloud-right {
   box-shadow: 0 10px 24px rgba(29, 92, 122, 0.28);
 }
 
-/* 23. Respect Reduced Motion */
+/* 23. Phibonacci-Style Scroll-Scrubbed Deep-Zoom Heart Showcase */
+.heart-scroll-section {
+  position: relative;
+  height: 215vh;
+  background: radial-gradient(circle at 50% 50%, #FCFBF9 0%, #F5F2EE 60%, #EAE5F0 100%);
+  contain: layout style;
+}
+
+.heart-sticky-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 24px;
+}
+
+.heart-zoom-wrapper {
+  position: relative;
+  width: min(560px, 88vw);
+  aspect-ratio: 100 / 96;
+  transform: scale(0.55) translateZ(0);
+  transform-origin: center center;
+  will-change: transform;
+  backface-visibility: hidden;
+  filter: drop-shadow(0 28px 54px rgba(75, 91, 62, 0.24));
+}
+
+.heart-clipped-media {
+  position: absolute;
+  inset: 0;
+  clip-path: url(#luxuryHeartClip);
+  -webkit-clip-path: url(#luxuryHeartClip);
+  overflow: hidden;
+  background: #EAE5F0;
+}
+
+.heart-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: high-quality;
+  backface-visibility: hidden;
+  filter: contrast(1.09) saturate(1.24) brightness(1.03);
+}
+
+.heart-media-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 48%, rgba(20, 26, 18, 0.42) 0%, rgba(20, 26, 18, 0.65) 100%);
+}
+
+.heart-outline-svg {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  pointer-events: none;
+}
+
+.heart-outline-path {
+  stroke-dasharray: 290;
+  stroke-dashoffset: 290;
+}
+
+.heart-overlay-copy {
+  position: absolute;
+  z-index: 5;
+  text-align: center;
+  max-width: 560px;
+  padding: 24px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.heart-overlay-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.heart-overlay-sub {
+  font-size: clamp(0.92rem, 1.5vw, 1.08rem);
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.5);
+  line-height: 1.6;
+}
+
+@media screen and (max-width: 768px) {
+  .heart-scroll-section {
+    height: 175vh;
+  }
+  .heart-zoom-wrapper {
+    width: min(380px, 90vw);
+  }
+  .heart-overlay-copy {
+    max-width: 300px;
+    padding: 16px;
+  }
+  .heart-chapter-bar {
+    bottom: 18px;
+    gap: 4px;
+    padding: 5px;
+  }
+  .chapter-pill {
+    font-size: 0.68rem;
+    padding: 5px 10px;
+  }
+}
+
+/* 24. Magnetic Cursor Halo & Heart Chapter Pill */
+.cursor-halo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(75, 91, 62, 0.45);
+  background: radial-gradient(circle, rgba(223, 195, 137, 0.22) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate3d(-100px, -100px, 0);
+  transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+  opacity: 0;
+}
+
+.cursor-halo.is-active {
+  opacity: 1;
+}
+
+.cursor-halo.is-hovering {
+  width: 56px;
+  height: 56px;
+  border-color: rgba(181, 140, 69, 0.75);
+  background: radial-gradient(circle, rgba(223, 195, 137, 0.34) 0%, transparent 72%);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-halo {
+    display: none !important;
+  }
+}
+
+.heart-chapter-bar {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 9999px;
+  background: rgba(252, 251, 249, 0.88);
+  border: 1.5px solid #FFFFFF;
+  box-shadow: 0 12px 28px rgba(56, 70, 46, 0.14);
+}
+
+.chapter-pill {
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: #64685F;
+  white-space: nowrap;
+  transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.chapter-pill.active {
+  background: linear-gradient(135deg, #5C6D4D 0%, #4B5B3E 55%, #37452D 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(75, 91, 62, 0.28);
+}
+
+/* 25. Scroll-Time Dynamic Zoom-In / Zoom-Out & High-Quality Photo Rendering */
+.speciality-img,
+.gallery-img,
+.bento-blob-img {
+  backface-visibility: hidden;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: high-quality;
+  transform-origin: center center;
+}
+
+.service-card,
+.testimonial-card,
+.speciality-card {
+  backface-visibility: hidden;
+}
+
+/* 26. Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

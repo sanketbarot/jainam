@@ -157,6 +157,8 @@
 
   <!-- Scroll Progress Bar -->
   <div class="scroll-progress-bar" id="scrollProgress" aria-hidden="true"></div>
+  <!-- Magnetic Cursor Halo (Desktop) -->
+  <div class="cursor-halo" id="cursorHalo" aria-hidden="true"></div>
 
   <!-- =========================================================================
        1. NAVBAR
@@ -265,7 +267,7 @@
       <div class="container hero-content-container">
         <div class="hero-content" id="heroContent">
           <div class="hero-badge hero-anim-item" style="--anim-delay: 0.1s">
-            <i class="fa-solid fa-award"></i> 20+ Years of Excellence
+            <span class="live-status-dot" aria-hidden="true"></span> 20+ Years · Now Booking 2026–27
           </div>
 
           <h1 class="hero-title-main hero-anim-item" style="--anim-delay: 0.25s">
@@ -384,6 +386,60 @@
       <span>✦ 20+ Years of Excellence</span>
     </div>
   </div>
+
+  <!-- =========================================================================
+       2B. PHIBONACCI-STYLE SCROLL-SCRUBBED HEART SHOWCASE
+       ========================================================================= -->
+  <section class="heart-scroll-section" id="heartShowcase" aria-label="Scroll Heart Animation Showcase">
+    <div class="heart-sticky-stage">
+      <!-- SVG Heart ClipPath Definition -->
+      <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+        <defs>
+          <clipPath id="luxuryHeartClip" clipPathUnits="objectBoundingBox">
+            <path d="M0.5,0.92 C0.47,0.89 0.04,0.61 0.04,0.32 C0.04,0.15 0.17,0.04 0.32,0.04 C0.41,0.04 0.47,0.09 0.5,0.15 C0.53,0.09 0.59,0.04 0.68,0.04 C0.83,0.04 0.96,0.15 0.96,0.32 C0.96,0.61 0.53,0.89 0.5,0.92 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+
+      <div class="heart-zoom-wrapper" id="heartZoomWrapper">
+        <div class="heart-clipped-media">
+          <img src="assets/images/engagement/engagement-01.jpg" alt="Floral Heart Wedding Setup by Jay Ambe Decorators" class="heart-media-img">
+          <div class="heart-media-overlay"></div>
+        </div>
+        <!-- Glowing SVG Heart Outline -->
+        <svg class="heart-outline-svg" viewBox="0 0 100 96" aria-hidden="true">
+          <path class="heart-outline-path" id="heartOutlinePath"
+            d="M50,88 C47,85 4,58 4,30 C4,14 17,4 32,4 C41,4 47,9 50,15 C53,9 59,4 68,4 C83,4 96,14 96,30 C96,58 53,85 50,88 Z"
+            fill="none" stroke="url(#heartStrokeGrad)" stroke-width="1.4" stroke-linecap="round" />
+          <defs>
+            <linearGradient id="heartStrokeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#DFC389" />
+              <stop offset="50%" stop-color="#4B5B3E" />
+              <stop offset="100%" stop-color="#B58C45" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Scroll-Scrubbed Overlay Texts -->
+      <div class="heart-overlay-copy" id="heartOverlayCopy">
+        <span class="section-badge" style="margin-bottom: 12px;">
+          <i class="fa-solid fa-heart"></i> Crafted With Love
+        </span>
+        <h2 class="heart-overlay-title" id="heartText1">Where Two Hearts Unite</h2>
+        <p class="heart-overlay-sub" id="heartText2">
+          Every floral arch, sacred mandap, and warm light is designed to turn your celebration into a timeless memory.
+        </p>
+      </div>
+
+      <!-- Cinematic Scroll Chapter Pill -->
+      <div class="heart-chapter-bar" id="heartChapterBar" aria-hidden="true">
+        <span class="chapter-pill active" data-step="0">01 · Royal Floral</span>
+        <span class="chapter-pill" data-step="1">02 · Sacred Mandap</span>
+        <span class="chapter-pill" data-step="2">03 · Grand Finale</span>
+      </div>
+    </div>
+  </section>
 
   <!-- =========================================================================
        3. EXPERIENCE / TRUST BUILDING SECTION
