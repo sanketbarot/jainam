@@ -18,7 +18,7 @@
   width: 100%;
   transform-origin: left center;
   transform: scaleX(0);
-  background: linear-gradient(90deg, #4B5B3E 0%, #718161 50%, #B58C45 100%);
+  background: linear-gradient(90deg, #FF7B47 0%, #F4642C 50%, #DB4B16 100%);
   z-index: 9999;
   pointer-events: none;
 }
@@ -592,7 +592,7 @@ body.site-ready .hero-cloud-right {
   top: 0;
   width: 100%;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(75, 91, 62, 0.24);
+  -webkit-text-stroke: 1px rgba(244, 100, 44, 0.2);
   pointer-events: none;
   opacity: 0;
   transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
@@ -799,8 +799,8 @@ body.site-ready .hero-cloud-right {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1.5px solid rgba(75, 91, 62, 0.45);
-  background: radial-gradient(circle, rgba(223, 195, 137, 0.22) 0%, transparent 70%);
+  border: 1.5px solid rgba(244, 100, 44, 0.48);
+  background: radial-gradient(circle, rgba(255, 123, 71, 0.22) 0%, transparent 70%);
   pointer-events: none;
   z-index: 9998;
   transform: translate3d(-100px, -100px, 0);
@@ -815,8 +815,8 @@ body.site-ready .hero-cloud-right {
 .cursor-halo.is-hovering {
   width: 56px;
   height: 56px;
-  border-color: rgba(181, 140, 69, 0.75);
-  background: radial-gradient(circle, rgba(223, 195, 137, 0.34) 0%, transparent 72%);
+  border-color: rgba(244, 100, 44, 0.82);
+  background: radial-gradient(circle, rgba(255, 123, 71, 0.34) 0%, transparent 72%);
 }
 
 @media (hover: none), (pointer: coarse) {
@@ -853,9 +853,9 @@ body.site-ready .hero-cloud-right {
 }
 
 .chapter-pill.active {
-  background: linear-gradient(135deg, #5C6D4D 0%, #4B5B3E 55%, #37452D 100%);
+  background: linear-gradient(135deg, #FF7B47 0%, #F4642C 52%, #DB4B16 100%);
   color: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(75, 91, 62, 0.28);
+  box-shadow: 0 6px 14px rgba(244, 100, 44, 0.32);
 }
 
 /* 25. Scroll-Time Dynamic Zoom-In / Zoom-Out & High-Quality Photo Rendering */
